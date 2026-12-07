@@ -1,6 +1,30 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
+describe('public delivery dependency artifact', () => {
+  it('ships the Archify workflow and its public roadmap edges', () => {
+    const root = 'public/roadmap/delivery-dependencies';
+    const html = readFileSync(`${root}.html`, 'utf8');
+    const source = JSON.parse(readFileSync(`${root}.workflow.json`, 'utf8'));
+
+    expect(html).toContain('name="generator" content="archify');
+    expect(html).toContain('data-edge-id="publish-to-illustrated-read"');
+    expect(html).not.toContain('data-edge-id="read-to-illustrated-read"');
+    expect(source.diagram_type).toBe('workflow');
+
+    for (const { id } of source.nodes) {
+      expect(html).toContain(`data-node-id="${id}"`);
+    }
+    for (const { id } of source.edges) {
+      expect(html).toContain(`data-edge-id="${id}"`);
+    }
+
+    expect(`${html}\n${JSON.stringify(source)}`).not.toMatch(
+      /app\.paradev\.com|TinyCustomStories\/tiny-custom-stories\/|TinyCustomStories\/projects\//i,
+    );
+  });
+});
+
 describe('public architecture artifact', () => {
   const htmlPath = 'public/architecture/system.html';
   const sourcePath = 'public/architecture/system.architecture.json';

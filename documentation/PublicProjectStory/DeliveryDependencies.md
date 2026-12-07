@@ -2,6 +2,8 @@
 
 This December 7, 2026 roadmap view shows the sequence for three public product outcomes. It describes what each outcome depends on and where development can proceed in parallel.
 
+[Open the interactive dependency explorer](https://tinycustomstories.github.io/tiny-custom-stories-project-story/roadmap/delivery-dependencies.html).
+
 ```mermaid
 flowchart LR
   subgraph Story[Signed-in story creation]
