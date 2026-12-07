@@ -1809,20 +1809,6 @@ footer a {
   border: 0;
   background: var(--color-surface);
 }
-.architecture-explorer-frame.roadmap-explorer-frame {
-  position: relative;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 2 / 1;
-  margin: 1.25rem 0;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  box-shadow: none;
-}
-.roadmap-explorer-frame iframe {
-  position: absolute;
-  inset: 0;
-}
 .architecture-explorer-note {
   display: flex;
   align-items: center;

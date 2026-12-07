@@ -1,7 +1,7 @@
 import React from 'react';
 import { ReadingPage, ReadingContext, type ReadingMode } from './ReadingPage';
 import { Lessons } from './Lessons';
-import { PublicWorkItemIndex } from './PublicWorkItemIndex';
+import { DependencyExplorer } from './DependencyExplorer';
 import { MovingMapArticle } from './MovingMapArticle';
 import { SprintFour, SprintFive, SprintFivePointFive } from './LaterSprints';
 import deliverySnapshot from './delivery-snapshot.json';
@@ -24,6 +24,7 @@ type Route =
   | '/articles/moving-map'
   | '/decisions'
   | '/roadmap'
+  | '/roadmap/explorer'
   | '/sprint-one'
   | '/sprint-two'
   | '/sprint-three'
@@ -45,6 +46,7 @@ const routes: Record<Route, string> = {
   '/articles/moving-map': 'Moving Map Development article',
   '/decisions': 'Decisions',
   '/roadmap': 'Roadmap',
+  '/roadmap/explorer': 'Dependency explorer',
   '/sprint-one': 'Sprint 1',
   '/sprint-two': 'Sprint 2',
   '/sprint-three': 'Sprint 3',
@@ -91,6 +93,8 @@ const routeDescriptions: Record<Exclude<Route, '/'>, string> = {
   '/decisions':
     'A labeled record of confirmed decisions, proposals, verified facts, and unknowns.',
   '/roadmap': 'Outcome gates that describe progress without promising dates.',
+  '/roadmap/explorer':
+    'Open work and the verified dependencies that connect it.',
   '/sprint-one':
     'What has been built around family access, why the outcome gate is still open, and what that means.',
   '/sprint-two':
@@ -2599,6 +2603,10 @@ function Decisions() {
   );
 }
 
+function FullDependencyExplorer() {
+  return <DependencyExplorer />;
+}
+
 function Roadmap() {
   return (
     <ReadingPage>
@@ -2620,48 +2628,15 @@ function Roadmap() {
       </PageIntro>
 
       <section className="section roadmap-section">
-        <div className="reading-panel">
+        <div className="roadmap-dependency-section">
           <h2 id="delivery-dependencies">Delivery dependencies</h2>
-          <p>
-            Follow the arrows to see which steps unlock others. Illustration
-            work can run alongside story creation, and the public demo has its
-            own path.
-          </p>
-          <p>
-            <a
-              className="button button-light"
-              href={roadmapExplorerPath}
-              target="_blank"
-              rel="noreferrer"
-            >
-              Open the full dependency explorer{' '}
-              <span aria-hidden="true">↗</span>
-            </a>
-          </p>
-          <div className="architecture-explorer-frame roadmap-explorer-frame">
-            <iframe
-              src={`${roadmapExplorerPath}?embed=1&theme=light`}
-              title="Interactive Tiny Custom Stories delivery dependencies"
-              loading="lazy"
-            />
+          <div id="work-item-index" tabIndex={-1}>
+            <DependencyExplorer embedded />
           </div>
-          <p>
-            Real-family testing also requires the applicable privacy, safety and
-            operational reviews for the features it enables.
-          </p>
-          <p>
-            <a href="https://github.com/TinyCustomStories/tiny-custom-stories-project-story/blob/main/documentation/PublicProjectStory/DeliveryDependencies.md">
-              Read the roadmap dependencies on GitHub
-            </a>
-          </p>
-          <p>
-            <a href="#/roadmap?section=work-item-index">
-              Browse the open work-item index →
-            </a>
+          <p className="roadmap-dependency-note">
+            <a href={roadmapExplorerPath}>Open the roadmap overview diagram</a>
           </p>
         </div>
-
-        <PublicWorkItemIndex />
 
         <div className="reading-panel">
           <p className="eyebrow">Privacy &amp; Trust · Sprint Infinity</p>
@@ -3478,6 +3453,7 @@ function Layout({
     '/articles/moving-map': MovingMapArticle,
     '/decisions': Decisions,
     '/roadmap': Roadmap,
+    '/roadmap/explorer': FullDependencyExplorer,
     '/sprint-one': SprintOne,
     '/sprint-two': SprintTwo,
     '/sprint-three': SprintThree,
@@ -3500,6 +3476,7 @@ function Layout({
     '/articles/moving-map': MovingMapArticle,
     '/decisions': Decisions,
     '/roadmap': Roadmap,
+    '/roadmap/explorer': FullDependencyExplorer,
     '/sprint-one': SprintOne,
     '/sprint-two': SprintTwo,
     '/sprint-three': SprintThree,
