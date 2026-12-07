@@ -376,6 +376,11 @@ describe('project story site', () => {
         .getByRole('link', { name: 'Open the full dependency explorer' })
         .getAttribute('href'),
     ).toBe('/roadmap/delivery-dependencies.html');
+    expect(
+      content()
+        .getByRole('link', { name: 'Browse the open work-item index →' })
+        .getAttribute('href'),
+    ).toBe('#/roadmap?section=work-item-index');
 
     expect(
       content().getByText(/Outcome gate open - explicitly not passed/i),
