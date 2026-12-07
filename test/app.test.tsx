@@ -367,20 +367,14 @@ describe('project story site', () => {
     fireEvent.click(screen.getByRole('link', { name: /Outcome roadmap/i }));
 
     expect(
-      content()
-        .getByTitle('Interactive Tiny Custom Stories delivery dependencies')
-        .getAttribute('src'),
-    ).toBe('/roadmap/delivery-dependencies.html?embed=1&theme=light');
+      content().getByRole('region', { name: 'Dependency diagram' }),
+    ).toBeTruthy();
     expect(
       content()
-        .getByRole('link', { name: 'Open the full dependency explorer' })
+        .getByRole('link', { name: 'Open full-screen explorer ↗' })
         .getAttribute('href'),
-    ).toBe('/roadmap/delivery-dependencies.html');
-    expect(
-      content()
-        .getByRole('link', { name: 'Browse the open work-item index →' })
-        .getAttribute('href'),
-    ).toBe('#/roadmap?section=work-item-index');
+    ).toBe('#/roadmap/explorer');
+    expect(document.getElementById('work-item-index')).toBeTruthy();
 
     expect(
       content().getByText(/Outcome gate open - explicitly not passed/i),
