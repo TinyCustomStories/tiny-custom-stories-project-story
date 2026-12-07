@@ -8,6 +8,8 @@ The published site is expected at [tinycustomstories.github.io/tiny-custom-stori
 
 Story mode is the default. The Story / Builder toggle stays available in the shared header and preserves the current route, so a reader can move from a narrative explanation to the technical version of the same subject without starting over. Working-record routes such as Decisions, Roadmap, Open questions, and the Sprint chapters remain available beneath the primary narrative rather than being duplicated into a second site.
 
+The [delivery dependency diagram](documentation/PublicProjectStory/DeliveryDependencies.md) shows the order of the public roadmap's story, illustration, and demo work, including where development can proceed in parallel.
+
 The [Public Project Dossier](https://tinycustomstories.github.io/tiny-custom-stories-project-story/documents/tiny-custom-stories-project-dossier.pdf) remains the fixed-layout companion at the same stable path. The dossier is now an **18-page November 4 checkpoint**, including Sprints 4, 5 and 5.5, the current delivery snapshot, updated CI policy, and the reusable design-learning chapter. The responsive website remains the primary version for current project narrative, semantic navigation, and text reflow.
 
 ## November 4: verified delivery numbers and restored cost-aware CI
