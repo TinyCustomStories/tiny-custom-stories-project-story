@@ -3,3 +3,5 @@ dist/
 coverage/
 public/architecture/*.html
 public/architecture/*.architecture.json
+public/roadmap/*.html
+public/roadmap/*.workflow.json

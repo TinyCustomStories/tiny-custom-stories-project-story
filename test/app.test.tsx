@@ -367,6 +367,17 @@ describe('project story site', () => {
     fireEvent.click(screen.getByRole('link', { name: /Outcome roadmap/i }));
 
     expect(
+      content()
+        .getByTitle('Interactive Tiny Custom Stories delivery dependencies')
+        .getAttribute('src'),
+    ).toBe('/roadmap/delivery-dependencies.html?embed=1&theme=light');
+    expect(
+      content()
+        .getByRole('link', { name: 'Open the full dependency explorer' })
+        .getAttribute('href'),
+    ).toBe('/roadmap/delivery-dependencies.html');
+
+    expect(
       content().getByText(/Outcome gate open - explicitly not passed/i),
     ).toBeTruthy();
     expect(

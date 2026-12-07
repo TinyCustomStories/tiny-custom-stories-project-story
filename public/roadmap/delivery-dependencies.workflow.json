@@ -1,0 +1,241 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Tiny Custom Stories delivery dependencies",
+    "quality_profile": "showcase",
+    "output": "public/roadmap/delivery-dependencies.html",
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "frontend": {
+          "label": "Reader experience"
+        },
+        "backend": {
+          "label": "Workflow step"
+        },
+        "security": {
+          "label": "Review gate"
+        }
+      }
+    }
+  },
+  "lanes": [
+    {
+      "id": "story",
+      "label": "Signed-in story creation"
+    },
+    {
+      "id": "visual",
+      "label": "Illustration and visual review"
+    },
+    {
+      "id": "demo",
+      "label": "Public demo"
+    }
+  ],
+  "mainPath": [
+    "draft",
+    "approve",
+    "publish",
+    "read"
+  ],
+  "nodes": [
+    {
+      "id": "draft",
+      "lane": "story",
+      "col": 0,
+      "type": "backend",
+      "label": "Plan and draft",
+      "sublabel": "A parent shapes a story",
+      "width": 202,
+      "height": 58
+    },
+    {
+      "id": "approve",
+      "lane": "story",
+      "col": 1,
+      "type": "security",
+      "label": "Review and approve",
+      "sublabel": "Pin a specific version",
+      "width": 202,
+      "height": 58
+    },
+    {
+      "id": "publish",
+      "lane": "story",
+      "col": 2,
+      "type": "backend",
+      "label": "Publish for the child",
+      "sublabel": "Deliberate parent action",
+      "width": 202,
+      "height": 58
+    },
+    {
+      "id": "read",
+      "lane": "story",
+      "col": 3,
+      "type": "frontend",
+      "label": "Read the story",
+      "sublabel": "In the child library",
+      "width": 202,
+      "height": 58
+    },
+    {
+      "id": "illustrate",
+      "lane": "visual",
+      "col": 0,
+      "type": "backend",
+      "label": "Build and test illustrations",
+      "sublabel": "Fictional visual experiments",
+      "width": 202,
+      "height": 58
+    },
+    {
+      "id": "visual-review",
+      "lane": "visual",
+      "col": 2,
+      "type": "security",
+      "label": "Review the illustrated version",
+      "sublabel": "Pair visuals with approved text",
+      "width": 202,
+      "height": 58
+    },
+    {
+      "id": "illustrated-read",
+      "lane": "visual",
+      "col": 3,
+      "type": "frontend",
+      "label": "Read the illustrated book",
+      "sublabel": "Publication and review required",
+      "width": 202,
+      "height": 58
+    },
+    {
+      "id": "examples",
+      "lane": "demo",
+      "col": 0,
+      "type": "frontend",
+      "label": "Explore fictional examples",
+      "sublabel": "Independent public work",
+      "width": 202,
+      "height": 58
+    },
+    {
+      "id": "demo-generation",
+      "lane": "demo",
+      "col": 1,
+      "type": "security",
+      "label": "Enable fresh generation",
+      "sublabel": "With release safeguards",
+      "width": 202,
+      "height": 58
+    },
+    {
+      "id": "demo-reader",
+      "lane": "demo",
+      "col": 2,
+      "type": "frontend",
+      "label": "Read in the shared viewer",
+      "sublabel": "The public demo result",
+      "width": 202,
+      "height": 58
+    }
+  ],
+  "edges": [
+    {
+      "id": "draft-to-approve",
+      "from": "draft",
+      "to": "approve",
+      "variant": "emphasis"
+    },
+    {
+      "id": "approve-to-publish",
+      "from": "approve",
+      "to": "publish",
+      "variant": "emphasis"
+    },
+    {
+      "id": "publish-to-read",
+      "from": "publish",
+      "to": "read",
+      "variant": "emphasis"
+    },
+    {
+      "id": "illustrate-to-visual-review",
+      "from": "illustrate",
+      "to": "visual-review",
+      "variant": "default"
+    },
+    {
+      "id": "approve-to-visual-review",
+      "from": "approve",
+      "to": "visual-review",
+      "variant": "dashed"
+    },
+    {
+      "id": "visual-review-to-illustrated-read",
+      "from": "visual-review",
+      "to": "illustrated-read",
+      "variant": "default"
+    },
+    {
+      "id": "publish-to-illustrated-read",
+      "from": "publish",
+      "to": "illustrated-read",
+      "variant": "dashed"
+    },
+    {
+      "id": "examples-to-demo-generation",
+      "from": "examples",
+      "to": "demo-generation",
+      "variant": "default"
+    },
+    {
+      "id": "demo-generation-to-demo-reader",
+      "from": "demo-generation",
+      "to": "demo-reader",
+      "variant": "default"
+    }
+  ],
+  "semanticChecks": {
+    "allowedRoots": [
+      "draft",
+      "illustrate",
+      "examples"
+    ],
+    "allowedTerminals": [
+      "read",
+      "illustrated-read",
+      "demo-reader"
+    ],
+    "requiredEdges": [
+      {
+        "from": "publish",
+        "to": "illustrated-read"
+      },
+      {
+        "from": "visual-review",
+        "to": "illustrated-read"
+      }
+    ]
+  },
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Read the dependencies",
+      "items": [
+        "An arrow points from a prerequisite to the step it enables.",
+        "Illustration can progress alongside text work. The illustrated book needs visual review and deliberate publication."
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Public roadmap scope",
+      "items": [
+        "The public demo can proceed separately from signed-in story creation.",
+        "Real-family testing requires privacy, safety and operational review for the features it enables."
+      ]
+    }
+  ]
+}

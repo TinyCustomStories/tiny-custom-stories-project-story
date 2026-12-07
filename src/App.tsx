@@ -70,6 +70,7 @@ const primaryNavigation: Array<{ path: Route; label: string }> = [
 const pdfPath = `${import.meta.env.BASE_URL}documents/tiny-custom-stories-project-dossier.pdf`;
 const architectureExplorerPath = `${import.meta.env.BASE_URL}architecture/system.html`;
 const architecturePreviewPath = `${import.meta.env.BASE_URL}architecture/preview.svg`;
+const roadmapExplorerPath = `${import.meta.env.BASE_URL}roadmap/delivery-dependencies.html`;
 
 const routeDescriptions: Record<Exclude<Route, '/'>, string> = {
   '/product':
@@ -2597,40 +2598,6 @@ function Decisions() {
   );
 }
 
-const roadmapDependencies = [
-  {
-    title: 'Signed-in story creation',
-    steps: [
-      'Plan and draft',
-      'Review and approve',
-      'Publish for the child',
-      'Read the story',
-    ],
-    detail:
-      'A parent reviews and approves a specific saved version. Publishing that version is a separate action before the child can read it.',
-  },
-  {
-    title: 'Illustration and visual review',
-    steps: [
-      'Build and test illustrations',
-      'Review the illustrated version',
-      'Read the illustrated book',
-    ],
-    detail:
-      'Illustration experiments with fictional stories can run alongside text work. Illustrated reading depends on the visuals and approved text coming together in the same book.',
-  },
-  {
-    title: 'Public demo',
-    steps: [
-      'Fictional examples',
-      'Safeguarded fresh generation',
-      'Read in the shared viewer',
-    ],
-    detail:
-      'The public demo can evolve separately from signed-in story creation. Fresh public generation still needs its own safety and release evidence.',
-  },
-];
-
 function Roadmap() {
   return (
     <ReadingPage>
@@ -2652,36 +2619,38 @@ function Roadmap() {
       </PageIntro>
 
       <section className="section roadmap-section">
-        <div className="reading-panel roadmap-dependencies">
+        <div className="reading-panel">
           <h2 id="delivery-dependencies">Delivery dependencies</h2>
           <p>
-            These paths show what needs to come first and where work can run in
-            parallel. Reviewed fictional trials already let a signed-in parent
-            edit, save and reopen a story draft. The complete parent-to-child
-            journey remains an outcome to demonstrate.
+            Follow the arrows to see which steps unlock others. Illustration
+            work can run alongside story creation, and the public demo has its
+            own path.
           </p>
-          {roadmapDependencies.map(({ title, steps, detail }) => (
-            <div key={title}>
-              <h3>{title}</h3>
-              <ol
-                className="roadmap-steps"
-                aria-label={`${title} sequence`}
-                role="list"
-              >
-                {steps.map((step) => (
-                  <li key={step}>{step}</li>
-                ))}
-              </ol>
-              <p>{detail}</p>
-            </div>
-          ))}
+          <p>
+            <a
+              className="button button-light"
+              href={roadmapExplorerPath}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Open the full dependency explorer{' '}
+              <span aria-hidden="true">↗</span>
+            </a>
+          </p>
+          <div className="architecture-explorer-frame roadmap-explorer-frame">
+            <iframe
+              src={`${roadmapExplorerPath}?embed=1&theme=light`}
+              title="Interactive Tiny Custom Stories delivery dependencies"
+              loading="lazy"
+            />
+          </div>
           <p>
             Real-family testing also requires the applicable privacy, safety and
             operational reviews for the features it enables.
           </p>
           <p>
             <a href="https://github.com/TinyCustomStories/tiny-custom-stories-project-story/blob/main/documentation/PublicProjectStory/DeliveryDependencies.md">
-              Read the dependency diagram on GitHub
+              Read the roadmap dependencies on GitHub
             </a>
           </p>
         </div>
