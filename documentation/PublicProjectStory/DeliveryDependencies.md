@@ -18,7 +18,7 @@ flowchart LR
     Generate --> DemoRead[Read in the shared viewer]
   end
   Review --> VisualReview
-  Read --> IllustratedRead
+  Publish --> IllustratedRead
 ```
 
 - **Signed-in story creation.** Reviewed fictional trials let a signed-in parent edit, save, and reopen a story draft. The full journey still needs to show that a parent can approve a specific version, deliberately publish it, and let the child read it.
