@@ -918,6 +918,67 @@ h3 {
 .roadmap-section {
   background: var(--color-surface);
 }
+.work-index-controls,
+.work-index-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.75rem 1rem;
+  margin-block: 1rem;
+}
+.work-index-controls label {
+  display: grid;
+  gap: 0.3rem;
+  font-weight: 650;
+}
+.work-index-controls select {
+  max-width: 100%;
+  min-height: 2.75rem;
+  padding: 0.4rem 0.6rem;
+  color: var(--color-text);
+  font: inherit;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+.work-index-summary {
+  justify-content: space-between;
+  align-items: center;
+}
+.work-index-summary p {
+  margin: 0;
+}
+.public-work-index table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+.public-work-index :is(th, td) {
+  padding: 0.55rem 0.4rem;
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+  vertical-align: top;
+}
+.public-work-index th[scope='row'] {
+  font-family: 'DM Mono', monospace;
+  font-weight: 500;
+}
+.work-index-status {
+  display: inline-block;
+  padding: 0.1rem 0.45rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text-muted);
+}
+.work-index-status[data-status='Ready'] {
+  color: var(--color-success);
+}
+.work-index-status[data-status='In Progress'] {
+  color: var(--color-info);
+}
+.work-index-status[data-status='Blocked'] {
+  color: var(--color-danger);
+}
 .roadmap-list {
   padding: 0;
   margin: 3rem 0 0;

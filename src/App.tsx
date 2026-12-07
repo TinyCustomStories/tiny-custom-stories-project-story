@@ -1,6 +1,7 @@
 import React from 'react';
 import { ReadingPage, ReadingContext, type ReadingMode } from './ReadingPage';
 import { Lessons } from './Lessons';
+import { PublicWorkItemIndex } from './PublicWorkItemIndex';
 import { MovingMapArticle } from './MovingMapArticle';
 import { SprintFour, SprintFive, SprintFivePointFive } from './LaterSprints';
 import deliverySnapshot from './delivery-snapshot.json';
@@ -2653,7 +2654,14 @@ function Roadmap() {
               Read the roadmap dependencies on GitHub
             </a>
           </p>
+          <p>
+            <a href="#/roadmap?section=work-item-index">
+              Browse the open work-item index →
+            </a>
+          </p>
         </div>
+
+        <PublicWorkItemIndex />
 
         <div className="reading-panel">
           <p className="eyebrow">Privacy &amp; Trust · Sprint Infinity</p>

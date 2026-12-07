@@ -4,6 +4,8 @@ This December 7, 2026 roadmap view shows the sequence for three public product o
 
 [Open the interactive dependency explorer](https://tinycustomstories.github.io/tiny-custom-stories-project-story/roadmap/delivery-dependencies.html).
 
+The [open work-item index](https://tinycustomstories.github.io/tiny-custom-stories-project-story/#/roadmap?section=work-item-index) lists a dated snapshot of the open board items with anonymous references, public workstreams, and board status.
+
 ```mermaid
 flowchart LR
   subgraph Story[Signed-in story creation]
