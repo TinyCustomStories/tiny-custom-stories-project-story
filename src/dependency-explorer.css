@@ -8,6 +8,16 @@
   padding: clamp(1rem, 3vw, 2.75rem);
   color: var(--color-text);
 }
+.dependency-explorer--standalone {
+  width: 100%;
+  min-height: 100dvh;
+  max-width: none;
+  padding: clamp(0.85rem, 2vw, 1.75rem);
+  background: var(--color-canvas);
+}
+.dependency-explorer--standalone:fullscreen {
+  overflow: auto;
+}
 .dependency-explorer--embedded {
   margin: 0;
   padding: 0;
@@ -54,6 +64,27 @@
 .dependency-header a {
   font-weight: 800;
   color: var(--color-link);
+}
+.dependency-header-actions {
+  display: flex;
+  gap: 0.65rem 1rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.dependency-header-actions button {
+  min-height: 44px;
+  padding: 0.4rem 0.8rem;
+  color: var(--color-surface);
+  background: var(--color-text);
+  border: 1px solid var(--color-text);
+  border-radius: var(--radius-sm);
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+.dependency-explorer .dependency-fullscreen-error {
+  margin-bottom: 0.65rem;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
 }
 .dependency-layout {
   display: grid;
@@ -237,6 +268,9 @@
   background-image: radial-gradient(#cec4d6 0.8px, transparent 0.8px);
   background-size: 14px 14px;
   cursor: grab;
+}
+.dependency-explorer--standalone .dependency-canvas {
+  height: max(18rem, calc(100dvh - 16.5rem));
 }
 .dependency-canvas--dragging {
   cursor: grabbing;
@@ -458,6 +492,9 @@
   padding: 0.25rem;
 }
 @media (max-width: 840px) {
+  .dependency-explorer--standalone .dependency-canvas {
+    height: clamp(16rem, 50dvh, 32rem);
+  }
   .dependency-layout {
     grid-template-columns: minmax(0, 1fr);
   }

@@ -446,6 +446,33 @@ export function DependencyExplorer({
   const [selection, setSelection] = React.useState(initialIssue);
   const [graphFocus, setGraphFocus] = React.useState(initialIssue);
   const panel = React.useRef<HTMLElement>(null);
+  const explorer = React.useRef<HTMLDivElement>(null);
+  const [fullscreen, setFullscreen] = React.useState(false);
+  const [fullscreenError, setFullscreenError] = React.useState(false);
+
+  React.useEffect(() => {
+    if (embedded || !document.fullscreenEnabled) return;
+    const syncFullscreen = () => {
+      setFullscreen(document.fullscreenElement === explorer.current);
+      setFullscreenError(false);
+    };
+    document.addEventListener('fullscreenchange', syncFullscreen);
+    return () =>
+      document.removeEventListener('fullscreenchange', syncFullscreen);
+  }, [embedded]);
+
+  async function toggleFullscreen() {
+    const element = explorer.current;
+    if (!element) return;
+    setFullscreenError(false);
+    try {
+      if (document.fullscreenElement === element)
+        await document.exitFullscreen();
+      else await element.requestFullscreen();
+    } catch {
+      setFullscreenError(true);
+    }
+  }
 
   React.useEffect(() => {
     if (!embedded) return;
@@ -520,7 +547,8 @@ export function DependencyExplorer({
 
   return (
     <div
-      className={`dependency-explorer${embedded ? ' dependency-explorer--embedded' : ''}`}
+      ref={explorer}
+      className={`dependency-explorer ${embedded ? 'dependency-explorer--embedded' : 'dependency-explorer--standalone'}`}
       data-no-outline
     >
       <header className="dependency-header">
@@ -539,16 +567,29 @@ export function DependencyExplorer({
             <time dateTime={snapshot.observedAt}>{observedDate} UTC</time>
           </p>
         </div>
-        <a
-          href={
-            embedded
-              ? '#/roadmap/explorer'
-              : '#/roadmap?section=delivery-dependencies'
-          }
-        >
-          {embedded ? 'Open full-screen explorer ↗' : '← Back to Roadmap'}
-        </a>
+        <div className="dependency-header-actions">
+          {embedded ? (
+            <a href="#/roadmap/explorer">Open full-screen explorer ↗</a>
+          ) : (
+            <>
+              <a href="#/roadmap?section=delivery-dependencies">
+                ← Back to Roadmap
+              </a>
+              {document.fullscreenEnabled && (
+                <button type="button" onClick={toggleFullscreen}>
+                  {fullscreen ? 'Exit full screen' : 'Enter full screen'}
+                </button>
+              )}
+            </>
+          )}
+        </div>
       </header>
+      {fullscreenError && (
+        <p className="dependency-fullscreen-error" role="status">
+          Full screen is unavailable. You can keep using the expanded explorer
+          below.
+        </p>
+      )}
       <div className="dependency-layout">
         <nav className="dependency-workstreams" aria-label="Workstreams">
           <h3>Workstreams</h3>
