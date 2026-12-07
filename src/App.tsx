@@ -1076,6 +1076,11 @@ function StoryDevelopment() {
             <Link to="/roadmap">Outcome roadmap →</Link>
           </p>
           <p>
+            <a href="#/roadmap?section=delivery-dependencies">
+              Delivery dependencies →
+            </a>
+          </p>
+          <p>
             <Link to="/decisions">Decision record →</Link>
           </p>
           <p>
@@ -2592,6 +2597,40 @@ function Decisions() {
   );
 }
 
+const roadmapDependencies = [
+  {
+    title: 'Signed-in story creation',
+    steps: [
+      'Plan and draft',
+      'Review and approve',
+      'Publish for the child',
+      'Read the story',
+    ],
+    detail:
+      'A parent reviews and approves a specific saved version. Publishing that version is a separate action before the child can read it.',
+  },
+  {
+    title: 'Illustration and visual review',
+    steps: [
+      'Build and test illustrations',
+      'Review the illustrated version',
+      'Read the illustrated book',
+    ],
+    detail:
+      'Illustration experiments with fictional stories can run alongside text work. Illustrated reading depends on the visuals and approved text coming together in the same book.',
+  },
+  {
+    title: 'Public demo',
+    steps: [
+      'Fictional examples',
+      'Safeguarded fresh generation',
+      'Read in the shared viewer',
+    ],
+    detail:
+      'The public demo can evolve separately from signed-in story creation. Fresh public generation still needs its own safety and release evidence.',
+  },
+];
+
 function Roadmap() {
   return (
     <ReadingPage>
@@ -2613,6 +2652,40 @@ function Roadmap() {
       </PageIntro>
 
       <section className="section roadmap-section">
+        <div className="reading-panel roadmap-dependencies">
+          <h2 id="delivery-dependencies">Delivery dependencies</h2>
+          <p>
+            These paths show what needs to come first and where work can run in
+            parallel. Reviewed fictional trials already let a signed-in parent
+            edit, save and reopen a story draft. The complete parent-to-child
+            journey remains an outcome to demonstrate.
+          </p>
+          {roadmapDependencies.map(({ title, steps, detail }) => (
+            <div key={title}>
+              <h3>{title}</h3>
+              <ol
+                className="roadmap-steps"
+                aria-label={`${title} sequence`}
+                role="list"
+              >
+                {steps.map((step) => (
+                  <li key={step}>{step}</li>
+                ))}
+              </ol>
+              <p>{detail}</p>
+            </div>
+          ))}
+          <p>
+            Real-family testing also requires the applicable privacy, safety and
+            operational reviews for the features it enables.
+          </p>
+          <p>
+            <a href="https://github.com/TinyCustomStories/tiny-custom-stories-project-story/blob/main/documentation/PublicProjectStory/DeliveryDependencies.md">
+              Read the dependency diagram on GitHub
+            </a>
+          </p>
+        </div>
+
         <div className="reading-panel">
           <p className="eyebrow">Privacy &amp; Trust · Sprint Infinity</p>
           <h2>Privacy is a release gate, not a footer.</h2>
