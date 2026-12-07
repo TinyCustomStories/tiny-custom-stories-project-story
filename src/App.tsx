@@ -2603,10 +2603,6 @@ function Decisions() {
   );
 }
 
-function FullDependencyExplorer() {
-  return <DependencyExplorer />;
-}
-
 function Roadmap() {
   return (
     <ReadingPage>
@@ -3442,7 +3438,10 @@ function Layout({
   readingMode: ReadingMode;
   onReadingModeChange: (mode: ReadingMode) => void;
 }) {
-  const builderPages: Record<Route, React.ComponentType> = {
+  const builderPages: Record<
+    Exclude<Route, '/roadmap/explorer'>,
+    React.ComponentType
+  > = {
     '/': Home,
     '/product': Product,
     '/journey': Journey,
@@ -3453,7 +3452,6 @@ function Layout({
     '/articles/moving-map': MovingMapArticle,
     '/decisions': Decisions,
     '/roadmap': Roadmap,
-    '/roadmap/explorer': FullDependencyExplorer,
     '/sprint-one': SprintOne,
     '/sprint-two': SprintTwo,
     '/sprint-three': SprintThree,
@@ -3465,7 +3463,10 @@ function Layout({
     '/library': Library,
   };
 
-  const storyPages: Record<Route, React.ComponentType> = {
+  const storyPages: Record<
+    Exclude<Route, '/roadmap/explorer'>,
+    React.ComponentType
+  > = {
     '/': StoryHome,
     '/product': StoryProduct,
     '/journey': StoryJourney,
@@ -3476,7 +3477,6 @@ function Layout({
     '/articles/moving-map': MovingMapArticle,
     '/decisions': Decisions,
     '/roadmap': Roadmap,
-    '/roadmap/explorer': FullDependencyExplorer,
     '/sprint-one': SprintOne,
     '/sprint-two': SprintTwo,
     '/sprint-three': SprintThree,
@@ -3488,8 +3488,6 @@ function Layout({
     '/library': StoryLibrary,
   };
 
-  const Page =
-    readingMode === 'story' ? storyPages[route] : builderPages[route];
   const [menuOpen, setMenuOpen] = React.useState(false);
   const menuButtonRef = React.useRef<HTMLButtonElement>(null);
 
@@ -3517,6 +3515,16 @@ function Layout({
     return () => window.removeEventListener('keydown', closeOnEscape);
   }, [menuOpen]);
 
+  if (route === '/roadmap/explorer') {
+    return (
+      <main id="main-content" tabIndex={-1}>
+        <DependencyExplorer />
+      </main>
+    );
+  }
+
+  const Page =
+    readingMode === 'story' ? storyPages[route] : builderPages[route];
   return (
     <div className="page-shell">
       <a className="skip-link" href="#main-content">

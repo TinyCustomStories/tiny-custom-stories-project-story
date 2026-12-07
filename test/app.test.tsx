@@ -358,6 +358,25 @@ describe('project story site', () => {
     ).toBeTruthy();
   });
 
+  it('opens the standalone dependency explorer and returns to the Roadmap', async () => {
+    window.history.replaceState({}, '', '#/roadmap/explorer');
+    renderStory();
+
+    expect(
+      screen.getByRole('heading', { name: 'Delivery dependencies', level: 1 }),
+    ).toBeTruthy();
+    expect(
+      screen.queryByRole('navigation', { name: 'Project story pages' }),
+    ).toBeNull();
+    expect(
+      screen.getByRole('region', { name: 'Dependency diagram' }),
+    ).toBeTruthy();
+    fireEvent.click(screen.getByRole('link', { name: /Back to Roadmap/ }));
+    expect(
+      await screen.findByRole('link', { name: 'Open full-screen explorer ↗' }),
+    ).toBeTruthy();
+  });
+
   it('shows the updated roadmap without treating later planning as completed work', () => {
     renderBuilder();
 
