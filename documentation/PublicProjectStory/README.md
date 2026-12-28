@@ -1,5 +1,16 @@
 # Public Project Story documentation
 
+## December 28, 2026 · A book that survives a restart
+
+[What works today](https://tinycustomstories.github.io/tiny-custom-stories-project-story/#/?section=product-snapshot) separates the persistent fictional AI studio, disposable offline examples and earlier [Tiny Games](https://tinycustomstories.github.io/tiny-custom-stories-project-story/#/sprint-seven) trials. The [December account](https://tinycustomstories.github.io/tiny-custom-stories-project-story/#/delivery?section=december) follows 32 completions from a starting group of 90. It explains what the shared meter can tell us, how earlier work was reconciled and why using the product changed our priorities.
+
+- Between 03:42 and 03:55 UTC, Git and GitHub showed 5,146 commits reachable from development, 1,319 pull requests created and 1,272 merged across targets. Of 619 issues, 561 closed (558 completed) and 58 stayed open. The issue inventory includes 516 task labels and 30 epic labels.
+- The Alpha Delivery snapshot accounts for all 58 open issues and 87 published relationships. The 11 milestones include Post-Sprint 3, Sprint 7 and Sprint Infinity. Sprint 3.5 was proposed only. Sprints 4 and 5 closed for engineering. Real-family release remains closed.
+- Three product workflow definitions remain. Product Actions paused December 24. Historical runs total 2,546 with 1,806 successful, 294 failed, 413 cancelled and 33 other. This separate public site retains its PR checks and GitHub Pages workflow.
+- The [18-page dossier](https://tinycustomstories.github.io/tiny-custom-stories-project-story/documents/tiny-custom-stories-project-dossier.pdf) shares the dated totals. Two earlier fictional screenshots illustrate the plan and shelf. Neither depicts a new AI request.
+
+Earlier entries below describe their own dates and policies.
+
 ## November 4 delivery, CI and PDF reconciliation
 
 The static public website and its PDF have a new public-safe, dated evidence snapshot. The source is the private product repository's GitHub API; the published site does not query it or expose secrets.

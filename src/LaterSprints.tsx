@@ -12,7 +12,7 @@ function ChapterIntro({
 }) {
   return (
     <section className="page-intro section">
-      <p className="eyebrow">Sprint chapter · {number} · November 4, 2026</p>
+      <p className="eyebrow">Sprint chapter · {number} · December 28, 2026</p>
       <h1>{title}</h1>
       <div className="page-lede">{children}</div>
     </section>
@@ -42,125 +42,45 @@ function ChapterStatus({
 export function SprintFour() {
   return (
     <ReadingPage>
-      <ChapterIntro
-        number="04"
-        title="Ten drawings are not yet a visual story."
-      >
+      <ChapterIntro number="04" title="What changed between two pictures?">
         <p>
-          A book could have a picture on every page and still feel like eleven
-          strangers met by accident. Sprint 4 asks a harder question: how do the
-          same world, characters, and visual language stay recognizable from the
-          cover to the last page?
+          Our earliest doodles could fill eleven spaces. The harder question was
+          whether you could tell what just happened without reading the sentence
+          underneath.
         </p>
       </ChapterIntro>
-
       <section className="section sprint-section">
         <ChapterStatus
-          label="Sprint 4 · visual stories"
-          headline="A real synthetic illustrated-story checkpoint exists. The outcome gate is still open."
+          label="Visual Design System · December 27"
+          headline="Engineering milestone closed. Edition review continues."
         >
-          As of November 3, a protected fictional parent journey on an
-          integration epic branch generated a cover and ten code-built drawings,
-          saved and recovered a reviewed visual version, approved an immutable
-          text-and-visual version, and reopened it. That is meaningful local
-          evidence, not a completed Sprint 4, a development release, or a book
-          published to a child's library.
+          A local visual system can carry a recurring cast, a versioned theme
+          and a plan for each scene through a cover and ten pages. Qualified
+          review still applies to the exact edition before family use.
         </ChapterStatus>
-
-        <div className="sprint-chapter-intro">
-          <p className="eyebrow">Why the visual system changed</p>
-          <h2>Consistency is a product feature, not an art prompt.</h2>
-          <p>
-            The early experiment used original SVG doodles for two entirely
-            fictional stories. It showed that inexpensive geometric pieces can
-            be composed into pages. It also exposed a problem: a reusable
-            drawing system still needs to understand which scene matters and
-            where the text should sit.
-          </p>
-          <p>
-            The accepted direction separates a versioned theme, a stable visual
-            cast, structured scene intent for each page, and a replaceable
-            renderer. Parents review and change visuals without silently
-            changing the approved story text.
-          </p>
-        </div>
-
-        <ol className="boundary-grid">
-          <li>
-            <span>01</span>
-            <h3>One theme and cast</h3>
-            <p>
-              A coherent book has recurring shapes, colors, and characters
-              instead of eleven independent outputs.
-            </p>
-          </li>
-          <li>
-            <span>02</span>
-            <h3>One plan per scene</h3>
-            <p>
-              Each cover or page describes a bounded visual intention before
-              reusable pieces are arranged.
-            </p>
-          </li>
-          <li>
-            <span>03</span>
-            <h3>Review the exact version</h3>
-            <p>
-              Page-scoped change, restore, stale-result rejection, and pinned
-              approval keep parent choices recoverable.
-            </p>
-          </li>
-          <li>
-            <span>04</span>
-            <h3>Publish separately</h3>
-            <p>
-              Approving a visual bundle never makes it visible to a child.
-              Publication belongs to the later library and reader.
-            </p>
-          </li>
-        </ol>
-
-        <div className="evidence-panel">
-          <div>
-            <p className="eyebrow">What is still unproven</p>
-            <h2>The final gate needs more than one pretty example.</h2>
-          </div>
-          <ul>
-            <li>
-              Inspected story relevance and cast continuity across contrasting
-              books.
-            </li>
-            <li>
-              Integrated partial-failure, stale-result, restore, and
-              deletion/isolation evidence.
-            </li>
-            <li>
-              Repeatable latency, resource, and output-size measurements at
-              accepted limits.
-            </li>
-            <li>
-              A reviewed integration checkpoint reaching the shared development
-              branch.
-            </li>
-            <li>
-              Separate qualified family-safety and child-publication clearance.
-            </li>
-          </ul>
-        </div>
-
         <div className="reading-panel">
-          <h2>What happens to the finished book?</h2>
+          <h2>One theme, eleven decisions</h2>
           <p>
-            That becomes Sprint 5's job: presenting only explicitly published,
-            approved stories to the child.
+            The November 3 exercise showed we could recover a visual review and
+            reopen an approved version. In December we drew from the assessed
+            scene details of a specific approved story. A local renderer chose
+            from supported shapes, poses and colors. No image purchase was
+            involved.
           </p>
           <p>
-            <a href="#/sprint-five">Continue to Sprint 5 →</a>
-          </p>
-          <p>
-            <a href="#/roadmap">See the outcome roadmap →</a>
+            Inspecting the result turned up a palette problem and a seated pose
+            that needed attention. We compared the text, pictures and
+            alternative descriptions together before publication.
           </p>
         </div>
+        <h2>The second drawing experiment stopped early</h2>
+        <p>
+          A separate AI scene-planning request on December 28 produced no usable
+          plan. The studio withheld it. The book that worked used descriptions
+          already present in the story. The renderer is still limited to bubbles
+          in a meadow and can reject unsupported or repeated compositions.
+        </p>
+        <a href="#/sprint-five">Follow the reviewed book into the Reader →</a>
       </section>
     </ReadingPage>
   );
@@ -174,109 +94,40 @@ export function SprintFive() {
         title="An approved story still needs a bookshelf."
       >
         <p>
-          Parents make decisions in a protected studio. Children should not have
-          to navigate drafts, revisions, prompts, or provider errors just to
-          hear a story. Sprint 5 is the handoff from the parent's work to a
-          calm, read-only library.
+          “I’m happy with this version” and “let my child read it” deserve two
+          different buttons. The library listens to the second one.
         </p>
       </ChapterIntro>
-
       <section className="section sprint-section">
         <ChapterStatus
-          label="Sprint 5 · child library and reader"
-          headline="Defined and dependent on publication. Not yet demonstrated."
+          label="Child Library & Reader · December 27"
+          headline="Private reading demonstrated in development."
         >
-          The library and ten-page reader have accepted scopes, but their
-          finished child-facing outcome remains open. Sprint 4 approval is not
-          publication. The first invite-only text-story testing increment can
-          happen separately after its own safety clearance; it does not certify
-          the child library or reader.
+          The engineering milestone closed. An adult tested fictional books on a
+          cover-led shelf. No children participated.
         </ChapterStatus>
-
-        <div className="sprint-chapter-intro">
-          <p className="eyebrow">One boundary changes everything</p>
+        <div className="reading-panel">
           <h2>A child sees the book, not the machinery behind it.</h2>
           <p>
-            This sprint must read a parent-published, pinned story bundle, not
-            the latest editable draft. The home screen should lead with a
-            recognizable cover and title. Opening it should reveal one of ten
-            pages at a time, with large, clear navigation and stable progress
-            for that reading session.
-          </p>
-        </div>
-
-        <ol className="boundary-grid">
-          <li>
-            <span>01</span>
-            <h3>Explicit publication</h3>
-            <p>
-              Parent approval and child visibility remain separate actions, with
-              current family authority checked at each read.
-            </p>
-          </li>
-          <li>
-            <span>02</span>
-            <h3>A quiet library</h3>
-            <p>
-              Approved cover, title, and one obvious reading action. No drafts,
-              operation data, or parent-editing controls leak through.
-            </p>
-          </li>
-          <li>
-            <span>03</span>
-            <h3>Page-by-page reading</h3>
-            <p>
-              The shared text-and-visual renderer supplies accessible native
-              text, meaningful alternatives, and simple navigation.
-            </p>
-          </li>
-          <li>
-            <span>04</span>
-            <h3>Visibility can change</h3>
-            <p>
-              Hiding, deleting, or losing access to a story must stop a
-              previously open reader from revealing it.
-            </p>
-          </li>
-        </ol>
-
-        <div className="evidence-panel">
-          <div>
-            <p className="eyebrow">What we have not claimed</p>
-            <h2>The reader is a later Alpha increment.</h2>
-          </div>
-          <ul>
-            <li>
-              Publication and the protected child projection still need complete
-              integration evidence.
-            </li>
-            <li>
-              Phone, tablet, keyboard, focus, contrast, and changed-visibility
-              behavior need review.
-            </li>
-            <li>
-              Narration, video, autoplay, and engagement loops are not part of
-              this Alpha reader.
-            </li>
-            <li>
-              No family-facing deployment or child-library release is implied.
-            </li>
-          </ul>
-        </div>
-
-        <div className="reading-panel">
-          <h2>But how does someone discover the idea before signing up?</h2>
-          <p>
-            That is a different problem, inserted into the plan as Sprint 5.5.
-            It is a public demonstration, not the private child bookshelf.
+            Publish a reviewed edition and the shelf offers its cover. Open it,
+            turn a page, enlarge the words and return to the same place. The
+            layout makes room for the illustration as the text grows. An offline
+            reading example also offers Quiet reading.
           </p>
           <p>
-            <a href="#/sprint-five-point-five">Continue to Sprint 5.5 →</a>
-          </p>
-          <p>
-            <a href="#/sprint-four">Back to visual stories →</a>
+            We checked ten pages forward on a narrow screen and back again with
+            extra-large text on a laptop. The saved position returned. The
+            pictures and their descriptions had to match the selected edition.
           </p>
         </div>
+        <h2>What disappears when a parent hides a book?</h2>
+        <p>
+          Reading access ends. The private approved story remains. In this local
+          studio each story gets one publication. Hiding it also ends the option
+          of publishing it again here. Broader usability and accessibility
+          review with the intended audience remains ahead.
+        </p>
+        <a href="#/sprint-five-point-five">How could a visitor try this? →</a>
       </section>
     </ReadingPage>
   );
@@ -285,132 +136,100 @@ export function SprintFive() {
 export function SprintFivePointFive() {
   return (
     <ReadingPage>
-      <ChapterIntro
-        number="05.5"
-        title="Show the magic before asking anyone to sign in."
-      >
+      <ChapterIntro number="05.5" title="Meet Ari before signing in.">
         <p>
-          A visitor should not need to create an account, invent a child, and
-          fill in a long form just to understand why this product is different.
-          Sprint 5.5 asks a simpler question: can a tiny fictional Child Map
-          plus two real choices produce a story worth reading?
+          Ari is fictional. A visitor should be able to understand the point of
+          the Child Map without telling us anything about a real child.
         </p>
       </ChapterIntro>
-
       <section className="section sprint-section">
         <ChapterStatus
-          label="Sprint 5.5 · pre-login AI demo"
-          headline="Early example-only UI exists. The fresh-AI and visual acceptance gates remain open."
+          label="Public Story Demo · Open"
+          headline="Four written examples. Fresh AI remains gated."
         >
-          The initial logged-out demo shell exposed bounded choices, but it was
-          not proof of fresh AI generation or a satisfying illustrated reader.
-          Founder review found missing homepage discoverability, a Child Map
-          preview that felt too flat, and story pages that were mostly
-          monochrome. Those are active product requirements, not features we can
-          declare finished.
+          In development, choose an idea and a feeling, turn the pages and
+          return to the choices. Each combination opens a prepared story. This
+          Project Story website describes that experience.
         </ChapterStatus>
-
-        <div className="sprint-chapter-intro">
-          <p className="eyebrow">The proposed visitor journey</p>
+        <div className="reading-panel">
           <h2>Meet Ari. Make two choices. See what changes.</h2>
           <p>
-            A visitor follows a visible <strong>Try a Story</strong> link from
-            the product homepage, explores a small read-only living Child Map
-            for fictional Ari, then chooses a story idea such as
-            <strong> Moon bell</strong> or <strong>Paper door</strong> and a
-            feel such as <strong>Cozy</strong> or <strong>Adventurous</strong>.
-            The goal is a fresh cover and ten pages grounded in that fictional
-            context, with a clear distinction between an AI result and a curated
-            example.
+            The aim is to show how a small memory from Ari’s map changes a new
+            draft. Fixed choices keep visitors from entering personal details.
+            No family account, saving or private library belongs here.
           </p>
           <p>
-            This is deliberately separate from the protected developer preview
-            used to test story-generation internals. The public demo is meant to
-            teach us whether visitors recognize the connection between a
-            changing Child Map, their choices, and the resulting story.
+            The anonymous path still needs rate and concurrency limits, a hard
+            spend ceiling, a way to measure cost and abuse, and a complete
+            signed-out test. When a new story cannot be made, a written example
+            should say so.
           </p>
         </div>
+        <h2>A colorful shared storybook</h2>
+        <p>
+          Color on the buttons did little for the pages. The visual test is
+          whether the story itself feels illustrated in the shared Reader, from
+          discovery through the last page. Private studio inference cannot
+          establish that this public route works.
+        </p>
+        <a href="#/roadmap">Read the release requirements →</a>
+      </section>
+    </ReadingPage>
+  );
+}
 
-        <ol className="boundary-grid">
-          <li>
-            <span>01</span>
-            <h3>No visitor free text</h3>
-            <p>
-              Use a fixed fictional experience and versioned bounded choices,
-              with no connection to real family data.
-            </p>
-          </li>
-          <li>
-            <span>02</span>
-            <h3>Real AI, only when admitted</h3>
-            <p>
-              Anonymous requests must pass central rate, concurrency, and hard
-              global usage/spend limits before any provider call.
-            </p>
-          </li>
-          <li>
-            <span>03</span>
-            <h3>Honest example fallback</h3>
-            <p>
-              When the gate or provider says no, a cached curated story remains
-              readable without pretending it was freshly generated.
-            </p>
-          </li>
-          <li>
-            <span>04</span>
-            <h3>A colorful shared storybook</h3>
-            <p>
-              Reuse the design language and story reader with purposeful cover
-              and page decorations. Generic doodles are not claimed to
-              illustrate specific generated scenes.
-            </p>
-          </li>
-        </ol>
-
-        <div className="evidence-panel">
-          <div>
-            <p className="eyebrow">What acceptance must prove</p>
-            <h2>An attractive shell cannot substitute for the journey.</h2>
-          </div>
-          <ul>
-            <li>
-              Home → Ari's memories → choices → genuinely fresh AI story →
-              reader → signup.
-            </li>
-            <li>
-              Direct API abuse attempts stop before provider calls; the entire
-              demo obeys its hard budget.
-            </li>
-            <li>
-              Clear live-vs-example labeling, zero anonymous story saving, and
-              no family-store access.
-            </li>
-            <li>
-              Real desktop/mobile visual inspection of the cover and multiple
-              interior pages.
-            </li>
-            <li>
-              Qualitative story relevance and separate public-release
-              safety/configuration evidence.
-            </li>
-          </ul>
-        </div>
-
+export function SprintSeven() {
+  return (
+    <ReadingPage>
+      <ChapterIntro number="07" title="A choice made for a particular child.">
+        <p>
+          A passenger carrying a butterfly net. A bee disappearing towards a
+          stream. The same idea that shapes a story can shape what a player
+          decides to do next.
+        </p>
+      </ChapterIntro>
+      <section className="section sprint-section">
+        <ChapterStatus
+          label="AI-designed Tiny Games · December 17 integration"
+          headline="Three fresh playthroughs. Milestone open."
+        >
+          All 17 assigned issues closed. Adult-operated fictional experiments
+          reached the end and replayed. The current persistent studio still
+          cannot generate a game.
+        </ChapterStatus>
         <div className="reading-panel">
-          <h2>What would count as success?</h2>
+          <h2>Two trains, two different decisions</h2>
           <p>
-            Not simply that a text generator returned ten pages. Someone should
-            be able to see why Ari's small memories matter, notice what their
-            choices changed, and read a story that feels intentionally designed.
-            We have not demonstrated that whole experience yet.
+            One fictional interest led to choosing a watering can for a station
+            garden. A different observation about remembering objects led to
+            identifying the passenger with the butterfly net. The setting stayed
+            familiar while the task changed.
           </p>
+          <h2>The first Garden attempt never reached preview</h2>
           <p>
-            <a href="#/development">Return to the development story →</a>
-          </p>
-          <p>
-            <a href="#/roadmap">Compare the sprint outcome gates →</a>
+            Validation withheld the first result. In a separately authorized
+            follow-up, an interest in pollinators became a choice of insects and
+            places. Following a bee towards a stream led to an ending with fewer
+            flowers and insects.
           </p>
         </div>
+        <h2>Replay tests the rules</h2>
+        <p>
+          A parent can preview a turn, leave the parent area and hand over at
+          move one. Adults played by touch, reached an ending and replayed by
+          keyboard without another generation request. Separate offline Train
+          and Garden examples let us repeat those checks with authored designs.
+        </p>
+        <h2>Who checks the paths we missed?</h2>
+        <p>
+          A game can have valid moves and a reachable ending while a message on
+          another path is worrying or unsuitable. In the newer studio, the
+          evaluator could not clear even two benign calibration examples. We
+          kept generation off. We need assessment across the reachable choices,
+          reliable integration and qualified child-safety judgment before family
+          use.
+        </p>
+        <a href="#/roadmap?section=next-milestone">Where games fit next →</a>
       </section>
     </ReadingPage>
   );

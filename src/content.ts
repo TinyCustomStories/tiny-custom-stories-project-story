@@ -13,7 +13,8 @@ export type PublicEntry = {
   status: KnowledgeStatus;
   source: string;
   related: string[];
-  reviewStatus: 'Founder approved for public sharing';
+  reviewStatus:
+    'Founder approved for public sharing' | 'Public editorial summary';
   safeToPublish: true;
 };
 
@@ -26,6 +27,78 @@ export type Milestone = {
 };
 
 export const publicEntries: PublicEntry[] = [
+  {
+    title: 'A persistent studio for fictional families',
+    summary:
+      'The next integration week focuses on varying the brief and keeping stories, assessed changes and reading together. Games and general illustration remain unfinished.',
+    category: 'December',
+    date: '2026-12-28',
+    status: 'Confirmed decision',
+    source: 'December development and decision review',
+    related: ['Story Studio', 'Tiny Games'],
+    reviewStatus: 'Public editorial summary',
+    safeToPublish: true,
+  },
+  {
+    title: 'A book drawn from the approved story',
+    summary:
+      'A local renderer used reviewed scene descriptions for a meadow book. A separate AI planning attempt was withheld.',
+    category: 'December',
+    date: '2026-12-28',
+    status: 'Verified fact',
+    source: 'December development and decision review',
+    related: ['Illustration', 'Reader'],
+    reviewStatus: 'Public editorial summary',
+    safeToPublish: true,
+  },
+  {
+    title: 'Private publication is a separate choice',
+    summary:
+      'An approved version can stay private. Publication puts a reviewed edition on the shelf and withdrawal removes reading access.',
+    category: 'December',
+    date: '2026-12-27',
+    status: 'Verified fact',
+    source: 'December development and decision review',
+    related: ['Approval', 'Private library'],
+    reviewStatus: 'Public editorial summary',
+    safeToPublish: true,
+  },
+  {
+    title: 'Engineering evidence and release acceptance have different owners',
+    summary:
+      'We can finish a fictional engineering check while retaining the exact edition, environment and professional judgments for release.',
+    category: 'December',
+    date: '2026-12-25',
+    status: 'Confirmed decision',
+    source: 'December development and decision review',
+    related: ['Safety', 'Release'],
+    reviewStatus: 'Public editorial summary',
+    safeToPublish: true,
+  },
+  {
+    title: 'Product Actions paused',
+    summary:
+      'Hosted checks resumed in November and paused again in December. Local checks and independent review apply to every product pull request.',
+    category: 'December',
+    date: '2026-12-24',
+    status: 'Confirmed decision',
+    source: 'December development and decision review',
+    related: ['Verification', 'Delivery'],
+    reviewStatus: 'Public editorial summary',
+    safeToPublish: true,
+  },
+  {
+    title: 'Tiny Games reached development',
+    summary:
+      'Two generated Train games and a Garden game demonstrated play and replay with invented observations. An adult operated every trial.',
+    category: 'December',
+    date: '2026-12-17',
+    status: 'Verified fact',
+    source: 'December development and decision review',
+    related: ['Child Map', 'Tiny Games'],
+    reviewStatus: 'Public editorial summary',
+    safeToPublish: true,
+  },
   {
     title: 'Sprint 5.5 starts with fictional Ari, not a visitor account',
     summary:
@@ -421,7 +494,7 @@ export const publicEntries: PublicEntry[] = [
     safeToPublish: true,
   },
   {
-    title: 'Hosted product CI now runs at epic checkpoints, not task PRs',
+    title: 'October checkpoint CI policy (superseded)',
     summary:
       'Under the October 9 policy, task changes use substantive review and proportionate local tests. Hosted product suites are manually dispatched on epic branches; affected non-browser suites must succeed on the final epic head for a checkpoint. Browser runs are optional, and actual repository protection remains binding.',
     category: 'Delivery practice',
@@ -587,56 +660,81 @@ export const publicEntries: PublicEntry[] = [
 
 export const milestones: Milestone[] = [
   {
-    title: 'Sprint 0 - Product and technical foundation',
-    state: 'Outcome demonstrated',
+    number: '00',
+    title: 'Sprint 0 - Product & Technical Foundation',
+    state: 'Outcome demonstrated · 58/58 closed',
     status: 'Verified fact',
-    note: 'Accepted constraints, documented architecture, and clean React and .NET foundations passed local, CI, contract, dependency, and browser checks.',
+    note: 'The React and API foundations supported contract and browser checks. Milestone closed October 4.',
   },
   {
-    title: 'Sprint 1 - Accounts and protected parent mode',
-    state: 'Outcome gate open - explicitly not passed',
+    number: '01',
+    title: 'Sprint 1 - Accounts & Protected Parent Mode',
+    state: 'Outcome gate open - explicitly not passed · 60/63 closed',
     status: 'Verified fact',
-    note: 'A large implementation and evidence base exists, but a required provider proof remains unresolved. A temporary sequencing exception permits synthetic Sprint 2 and Sprint 3 work without treating Sprint 1 as complete.',
+    note: 'Parent protection exists. The invited and excluded account journey needs real identity-provider evidence with synthetic users.',
   },
   {
-    title: 'Sprint 2 - Child Map and discovery lifecycle',
-    state: 'Synthetic/local outcome demonstrated',
+    number: '02',
+    title: 'Sprint 2 - Child Map & Data Lifecycle',
+    state: 'Synthetic/local outcome demonstrated · 82/82 closed',
     status: 'Verified fact',
-    note: 'The accepted synthetic/local Child Map and Discovery outcome is demonstrated, including assembled data-store/media evidence, automated verification, local review, and a founder VoiceOver walkthrough. Qualified real-family release review remains a later gate.',
+    note: 'October 4 brought the assembled Child Map, Discovery, media and lifecycle proof. Real-family review stays separate.',
   },
   {
-    title: 'Sprint 3 - Story Studio composition',
-    state: 'Reduced synthetic checkpoint underway - outcome gate open',
+    number: '03',
+    title: 'Sprint 3 - Story Creation Vertical Slice',
+    state: 'Local drafting works · milestone open · 206/210 closed',
     status: 'Verified fact',
-    note: 'The October 14 reset targets one profile-only Fun & Fantasy offline plan-to-approval-and-reopen outcome. Reviewed epic slices exist. October 20 development checkpoints added a gated fictional candidate preview and independent idea/feel choices, and an October 21 bounded local exercise proved a fixed synthetic approval/reopen path through persisted data. These are narrower than the full accepted parent journey; Sprint 3 remains open. Optional context and advanced authoring stay deferred.',
+    note: 'October’s narrower offline story grew into December’s bounded AI trial. Recovery, evaluation, safety policy and accessibility remain.',
   },
   {
-    title: 'Sprint 4 - Visual Theme System',
-    state:
-      'Protected synthetic visual approval demonstrated; outcome gate open',
+    number: '03+',
+    title: 'Post-Sprint 3 - Optional Context & Source Lifecycle',
+    state: 'Open · separate from Sprint 3 · 26/44 closed',
     status: 'Verified fact',
-    note: 'The accepted versioned theme, recurring cast, structured scene plans, controlled rendering, and parent review now have narrow proof: one fictional cover plus ten code-built drawings were saved, recovered, approved, and reopened on an integration epic branch by November 3. Scene relevance, failure/restore, family/deletion evidence, measurements, and the reviewed development checkpoint are not complete. No child publication.',
+    note: 'Optional details, source withdrawal, copies, historical cleanup and wider editing have separate owners. Sprint 3.5 remained a logging and QA proposal.',
   },
   {
-    title: 'Sprint 5 - Child library and reader',
-    state: 'Accepted later outcome; child-reader gate open',
-    status: 'Confirmed decision',
-    note: 'Explicit parent publication, a child-safe approved-story projection, a recognizable cover-led library, and a calm responsive ten-page reader remain separately gated after Sprint 4 approval. First text-only invite-only Alpha testing can be considered separately after applicable release clearance.',
+    number: '04',
+    title: 'Sprint 4 - Visual Design System',
+    state: 'Engineering closed December 27 · 25/25 closed',
+    status: 'Verified fact',
+    note: 'Reviewed illustrated versions reached development. The exact pictures and their representation still need release review.',
   },
   {
-    title: 'Sprint 5.5 - Pre-login AI story demo',
+    number: '05',
+    title: 'Sprint 5 - Child Library & Reader',
+    state: 'Engineering closed December 27 · 6/6 closed',
+    status: 'Verified fact',
+    note: 'Private publication, responsive reading, position recovery and withdrawal have fictional evidence.',
+  },
+  {
     number: '05.5',
-    state: 'Example-only UI exists; fresh-AI and visual acceptance open',
+    title: 'Sprint 5.5 - Public Story Demo',
+    state: 'Open · examples only · 6/11 closed',
     status: 'Verified fact',
-    note: 'A visitor should meet a believable fictional Ari Child Map, choose from fixed ideas and moods, and see a genuinely new AI story only when anonymous rate/concurrency and hard global cost gates allow it. The early shell lacks accepted end-to-end AI proof, homepage discovery, rich Child Map presentation, and colorful shared storybook pages. A clearly labeled cached example must work with no model call. No visitor saving or family-data access.',
+    note: 'Added November 2. Four written Ari examples work in development. Fresh anonymous AI and the complete visitor experience still need verification.',
   },
   {
-    title: 'Sprint 6 - Alpha safety and release readiness',
     number: '06',
-    state:
-      'Restricted staging and invite-only Alpha increments separately gated',
-    status: 'Confirmed decision',
-    note: 'Restricted fictional-data engineering staging can progress independently of unfinished later sprints; real-family text-only invitations require their own verified access, privacy, child-safety, provider, deletion, and deployment evidence. Neither staging nor a public demo equals an approved private Alpha or completed full parent-to-child outcome.',
+    title: 'Sprint 6 - Alpha Safety & Release Readiness',
+    state: 'Open · release withheld · 4/11 closed',
+    status: 'Verified fact',
+    note: 'Fictional staging, real-family Alpha and production each require a separate decision. Identity, safety, privacy and operations need evidence.',
+  },
+  {
+    number: '07',
+    title: 'Sprint 7 - AI-designed Tiny Games',
+    state: 'Integrated · milestone open · 17/17 closed',
+    status: 'Verified fact',
+    note: 'Added December 6. Train and Garden reached development December 17. No open assigned issues, but game assessment and studio integration still need work.',
+  },
+  {
+    number: '∞',
+    title: 'Sprint Infinity - BugFixes and Testing new stuff',
+    state: 'Open · ongoing experiments · 47/62 closed',
+    status: 'Verified fact',
+    note: 'Bug fixes, privacy work, CI measurement and tooling experiments span the other milestones.',
   },
 ];
 

@@ -1,0 +1,148 @@
+.december {
+  margin-block: 2rem 3rem;
+}
+.december h3 {
+  margin: 1.8rem 0 0.5rem;
+}
+.december h2 {
+  margin-block: 0.5rem 1.25rem;
+}
+.capabilities,
+.work-counts {
+  margin: 1.75rem 0;
+  border-top: 2px solid var(--color-text);
+}
+.capabilities > div,
+.work-counts > div {
+  display: grid;
+  grid-template-columns: minmax(9rem, 28%) 1fr;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--color-border);
+  line-height: 1.55;
+}
+.capabilities dt {
+  font-family: Fraunces, Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+.capabilities span {
+  display: block;
+  width: fit-content;
+  margin-top: 0.4rem;
+  font:
+    bold 0.84rem/1.4 'Nunito Sans',
+    sans-serif;
+  background: var(--color-expressive-lavender);
+  border-radius: 6px;
+  padding: 0.18rem 0.5rem;
+}
+.capabilities div:first-child span {
+  background: var(--color-expressive-mint);
+}
+.capabilities div:last-child span {
+  background: var(--color-expressive-sun);
+}
+.december dd {
+  margin: 0;
+}
+.work-counts > div {
+  grid-template-columns: 1fr auto;
+  padding: 0.6rem 0;
+}
+.work-counts dd,
+.meter-row {
+  font-family: 'DM Mono', monospace;
+}
+.book-views {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1.25rem;
+}
+.book-views figure {
+  margin: 0;
+}
+.book-views img {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--color-text);
+  border-radius: 12px;
+  box-shadow: 3px 3px var(--color-expressive-mint);
+  margin-bottom: 1rem;
+}
+.book-views a {
+  display: block;
+}
+.book-views figcaption {
+  line-height: 1.55;
+  color: var(--color-text-muted);
+}
+.meter {
+  margin: 2rem 0;
+  background: var(--color-surface);
+  padding: clamp(1rem, 3vw, 2rem);
+  border-radius: var(--radius-md);
+  border: 2px solid var(--color-text);
+  box-shadow: 4px 4px var(--color-expressive-sun);
+}
+.meter figcaption {
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+.meter strong {
+  font:
+    600 1.45rem Fraunces,
+    Georgia,
+    serif;
+}
+.meter-row {
+  display: grid;
+  grid-template-columns: 26% 1fr;
+  gap: 1rem;
+  align-items: center;
+  font-size: 0.9rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.meter-row b {
+  font:
+    800 0.88rem/1.4 'Nunito Sans',
+    sans-serif;
+}
+.meter-row span + span {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--color-canvas);
+}
+.meter-row i {
+  display: block;
+  height: 1.1rem;
+  background: var(--color-expressive-mint);
+  border-right: 2px solid var(--color-text);
+}
+.meter p {
+  font-size: 0.9rem;
+  margin-bottom: 0;
+}
+@media (max-width: 640px) {
+  .capabilities > div {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+  .capabilities dt {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+  .capabilities span {
+    margin-top: 0;
+  }
+}
+
+/* This chapter reads in sequence, unlike the paired October notes. */
+.reading-document .lesson-chapter.december {
+  display: block;
+}

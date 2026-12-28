@@ -1,19 +1,10 @@
 # Public Project Dossier
 
-The [Public Project Dossier PDF](https://tinycustomstories.github.io/tiny-custom-stories-project-story/documents/tiny-custom-stories-project-dossier.pdf) is a **generated 17-page edition dated October 21, 2026**. It is the portable, fixed-layout companion to the responsive Tiny Custom Stories project website at the existing stable URL.
+The [Public Project Dossier PDF](https://tinycustomstories.github.io/tiny-custom-stories-project-story/documents/tiny-custom-stories-project-dossier.pdf) is a **generated 18-page edition dated December 28, 2026**. It is the portable, fixed-layout companion to the responsive Tiny Custom Stories project website at the existing stable URL.
 
 ## What this edition covers
 
-This edition replaces the October 1 historical content rather than simply updating its cover date. It includes:
-
-- The demonstrated Sprint 0 foundation and the still-open Sprint 1 provider-evidence gate.
-- The accepted **October 4 synthetic/local Sprint 2 outcome** for temporal Child Map and data-driven Discovery, with qualified privacy, legal, security, and child-safety review still required before real-family Alpha.
-- The accepted smaller profile-only, offline Sprint 3 checkpoint and its still-open end-to-end outcome.
-- The separately bounded October 20 Development-only fictional candidate preview, curated story-idea/feel choices, and October 21 local fixed-story approval/reopen exercise. A transient candidate is not an approved story, and a narrow synthetic demonstration is not proof of live-provider safety or real-family readiness.
-- The Visual Theme System direction; original synthetic doodles are groundwork rather than a finished Sprint 4 outcome.
-- The verified October 21 GitHub activity snapshot, labeled as historical activity rather than productivity or sprint completion. Reachable development commits include historical ancestry, making growth in that count particularly unsuitable as a measure of recent velocity.
-- The design philosophy, visual design language, and the founder's lesson that these two living documents improved consistency during agent-assisted development. This is qualitative founder experience, not a controlled usability study or measured productivity result.
-- Capability boundaries, lessons, release constraints, and open questions.
+The December 28 edition follows Child Map, protected Story Studio, limited OpenRouter drafting and revisions, reviewed illustrations, private reading, Tiny Games and Ari’s examples. It covers the 11 milestones, historical GitHub activity, product Actions pause and December exercise. All use evidence is fictional and adult-operated. No family release follows.
 
 The latest responsive site may contain changes after this dated PDF edition and remains the primary accessible, navigable narrative.
 

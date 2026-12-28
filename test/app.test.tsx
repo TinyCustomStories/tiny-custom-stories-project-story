@@ -278,7 +278,7 @@ describe('project story site', () => {
     ).toBeGreaterThan(0);
   });
 
-  it('groups all six sprint chapters together instead of privileging one in the header', () => {
+  it('groups all seven sprint chapters together instead of privileging one in the header', () => {
     renderBuilder();
 
     expect(screen.queryByRole('link', { name: 'Sprint 1' })).toBeNull();
@@ -293,6 +293,7 @@ describe('project story site', () => {
     expect(screen.getByRole('link', { name: /Read Sprint 4/i })).toBeTruthy();
     expect(screen.getByRole('link', { name: /Read Sprint 5 →/i })).toBeTruthy();
     expect(screen.getByRole('link', { name: /Read Sprint 5.5/i })).toBeTruthy();
+    expect(screen.getByRole('link', { name: /Read Sprint 7/i })).toBeTruthy();
 
     fireEvent.click(screen.getByRole('link', { name: /Read Sprint 2/i }));
     expect(
@@ -314,19 +315,24 @@ describe('project story site', () => {
 
   it.each([
     [
+      '/sprint-seven',
+      /a choice made for a particular child/i,
+      /three fresh playthroughs/i,
+    ],
+    [
       '/sprint-four',
-      /ten drawings are not yet a visual story/i,
-      /outcome gate is still open/i,
+      /what changed between two pictures/i,
+      /engineering milestone closed/i,
     ],
     [
       '/sprint-five',
       /an approved story still needs a bookshelf/i,
-      /not yet demonstrated/i,
+      /private reading demonstrated/i,
     ],
     [
       '/sprint-five-point-five',
-      /show the magic before asking anyone to sign in/i,
-      /fresh-ai and visual acceptance gates remain open/i,
+      /meet ari before signing in/i,
+      /four written examples/i,
     ],
   ])('explains %s with honest outcome status', (path, title, gate) => {
     window.history.replaceState({}, '', `#${path}`);
@@ -401,25 +407,17 @@ describe('project story site', () => {
     expect(
       content().getByText(/Synthetic\/local outcome demonstrated/i),
     ).toBeTruthy();
+    expect(content().getByText(/Local drafting works/i)).toBeTruthy();
+    expect(content().getByText('Sprint 4 - Visual Design System')).toBeTruthy();
     expect(
-      content().getByText(
-        /Reduced synthetic checkpoint underway - outcome gate open/i,
-      ),
-    ).toBeTruthy();
-    expect(content().getByText('Sprint 4 - Visual Theme System')).toBeTruthy();
-    expect(
-      content().getByText(
-        /Protected synthetic visual approval demonstrated; outcome gate open/i,
-      ),
+      content().getByText(/Engineering closed December 27 · 25/i),
     ).toBeTruthy();
     expect(
-      content().getByText('Sprint 5 - Child library and reader'),
+      content().getByText('Sprint 5 - Child Library & Reader'),
     ).toBeTruthy();
+    expect(content().getByText('Sprint 5.5 - Public Story Demo')).toBeTruthy();
     expect(
-      content().getByText('Sprint 5.5 - Pre-login AI story demo'),
-    ).toBeTruthy();
-    expect(
-      content().getByText('Sprint 6 - Alpha safety and release readiness'),
+      content().getByText('Sprint 6 - Alpha Safety & Release Readiness'),
     ).toBeTruthy();
     expect(content().getByText('05.5')).toBeTruthy();
   });
@@ -469,35 +467,29 @@ describe('project story site', () => {
 
     fireEvent.click(screen.getAllByRole('link', { name: 'How we build' })[0]);
 
-    expect(content().getByText('3,977')).toBeTruthy();
-    expect(content().getByText('968')).toBeTruthy();
-    expect(content().getByText('928')).toBeTruthy();
-    expect(content().getByText('597')).toBeTruthy();
+    expect(content().getByText('5,146')).toBeTruthy();
+    expect(content().getByText('1,319')).toBeTruthy();
+    expect(content().getByText('1,272')).toBeTruthy();
+    expect(content().getByText('619')).toBeTruthy();
     expect(content().getByText('516')).toBeTruthy();
     expect(
       screen.getByRole('heading', {
-        name: 'Build activity · November 4, 2026',
+        name: 'Build activity · December 28, 2026',
       }),
     ).toBeTruthy();
-    expect(content().getByText('4')).toBeTruthy();
-    expect(content().getByText(/1,372 of 1,971 recorded runs/i)).toBeTruthy();
-    expect(content().getByText(/November 4, 2026:/i)).toBeTruthy();
+    expect(content().getByText('3')).toBeTruthy();
+    expect(content().getByText(/1,806 of 2,546 recorded runs/i)).toBeTruthy();
+    expect(content().getByText(/December 28, 2026 between/i)).toBeTruthy();
     expect(content().getByText('Frontend CI')).toBeTruthy();
     expect(content().getByText('Backend CI')).toBeTruthy();
     expect(content().getByText('Repository tools CI')).toBeTruthy();
     expect(content().getByText('Browser evidence')).toBeTruthy();
     expect(content().getByText('Public-story CI')).toBeTruthy();
-    expect(content().getByText(/257/)).toBeTruthy();
-    expect(content().getByText(/333/)).toBeTruthy();
-    expect(
-      content().getByText(/automatic for PRs touching frontend paths/i),
-    ).toBeTruthy();
-    expect(content().getByText(/quick pinned \.NET unit tests/i)).toBeTruthy();
-    expect(
-      content().getByText(
-        /chromium and historical visual evidence stay manual/i,
-      ),
-    ).toBeTruthy();
+    expect(content().getByText(/294 failed/)).toBeTruthy();
+    expect(content().getByText(/413 were/)).toBeTruthy();
+    expect(content().getByText(/Locally we check formatting/i)).toBeTruthy();
+    expect(content().getByText(/Local \.NET tests/i)).toBeTruthy();
+    expect(content().getByText(/Local browser checks exercise/i)).toBeTruthy();
     expect(screen.queryByText('We ran too much browser CI')).toBeNull();
 
     fireEvent.click(screen.getAllByRole('link', { name: 'Lessons' })[0]);
@@ -535,9 +527,7 @@ describe('project story site', () => {
     fireEvent.click(screen.getAllByRole('link', { name: 'How we build' })[0]);
     expect(content().getByText(/The new integration rhythm/i)).toBeTruthy();
     expect(
-      content().getByText(
-        /affected code PRs now run lightweight hosted checks automatically/i,
-      ),
+      content().getByText(/December pause covers every product branch/i),
     ).toBeTruthy();
     expect(content().getByText(/Tasks live inside epics/i)).toBeTruthy();
     fireEvent.click(screen.getAllByRole('link', { name: 'Lessons' })[0]);
@@ -551,11 +541,11 @@ describe('project story site', () => {
       screen.getAllByRole('link', { name: 'Development story' })[0],
     );
     fireEvent.click(screen.getByRole('link', { name: /Read Sprint 3/i }));
-    expect(content().getByText(/default-off OpenRouter adapter/i)).toBeTruthy();
     expect(
-      content().getByText(
-        /Profile-based entry and canonical saved-child setup/i,
-      ),
+      content().getByText(/OpenRouter adapter has been exercised/i),
+    ).toBeTruthy();
+    expect(
+      content().getByText(/Two different fictional observations/i),
     ).toBeTruthy();
   });
 
@@ -598,13 +588,13 @@ describe('project story site', () => {
 
     expect(
       screen.getByRole('heading', {
-        name: /Reduced synthetic checkpoint underway\. Outcome gate still open/i,
+        name: /Local drafts demonstrated\. Outcome gate still open/i,
       }),
     ).toBeTruthy();
-    expect(content().getByText(/Landed · Story Studio home/i)).toBeTruthy();
-    expect(content().getByText(/Landed · direct page editing/i)).toBeTruthy();
-    expect(content().getByText(/Landed · earlier versions/i)).toBeTruthy();
-    expect(content().getByText(/Later · integrated approval/i)).toBeTruthy();
+    expect(content().getByText(/reading development/i)).toBeTruthy();
+    expect(content().getByText(/changed a page by hand/i)).toBeTruthy();
+    expect(content().getByText(/restoring the last page/i)).toBeTruthy();
+    expect(content().getByText(/shelf still waited/i)).toBeTruthy();
   });
 
   it('preserves the accepted visual recipe and stable public PDF path', () => {
@@ -661,7 +651,7 @@ describe('project story site', () => {
     fireEvent.click(screen.getAllByRole('link', { name: 'Lessons' })[0]);
 
     expect(
-      content().getByText('Evidence & lessons · seven chapters'),
+      content().getByText('October archive · seven chapters'),
     ).toBeTruthy();
     expect(
       screen.getByRole('heading', {
