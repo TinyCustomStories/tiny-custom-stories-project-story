@@ -1,6 +1,8 @@
 # Public architecture explorer
 
-Last reviewed: 2026-10-16
+Last reviewed: 2026-12-28
+
+The December view retains the conceptual topology and updates the labels for selected sources, local AI drafts, publication and Reader. The cards distinguish the local renderer and separate game trials. Private provider and storage details stay outside the diagram.
 
 The Project Story Architecture route includes a curated Archify explorer. It is a public translation of the canonical architecture knowledge from the private product repository, not a mirror of that repository's generated artifact.
 

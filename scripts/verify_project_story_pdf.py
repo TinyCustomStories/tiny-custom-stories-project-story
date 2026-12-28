@@ -15,13 +15,13 @@ PREVIEW = ROOT / "build" / "dossier-contact-sheet.png"
 EXPECTED_PAGES = 18
 
 REQUIRED = {
-    0: ("november 4, 2026 edition", "18 pages"),
+    0: ("december 28, 2026 edition", "18 pages"),
     1: ("sprint 4", "local"),
     6: ("the child map outcome was demonstrated locally",),
     7: ("a working slice is progress", "outcome still open"),
     8: ("sprint 4", "sprint 5.5", "fresh-ai"),
     10: ("pre-login ai demo",),
-    11: ("3,977", "968", "928", "1,971"),
+    11: ("5,146", "1,319", "1,272", "2,546"),
     14: ("a design philosophy became a development tool",),
     17: ("prove the parent journey",),
 }

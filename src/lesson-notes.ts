@@ -44,7 +44,7 @@ export const fieldNotes = [
 export const buildNotes = [
   [
     'We ran too much browser CI',
-    'The Playwright and screenshot suite was useful, but running it on nearly every task PR made verification too expensive. We tried lighter cadences and then adopted a clearer rule: proportionate local checks and review for tasks, manually dispatched affected CI suites on final epic heads, and optional browser evidence at epic checkpoints. Actual GitHub protection still applies.',
+    'The Playwright and screenshot suite was useful, but running it on nearly every task PR made verification too expensive. We tried lighter schedules and eventually paused product Actions in December. Local verification and independent review continue. Actual GitHub protection still applies.',
   ],
   [
     'Green tests did not prove the assembled product',

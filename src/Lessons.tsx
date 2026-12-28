@@ -1,3 +1,4 @@
+import { Reflections } from './December';
 import React from 'react';
 import { ReadingContext, ReadingPage, sectionId } from './ReadingPage';
 import { fieldNotes, buildNotes } from './lesson-notes';
@@ -313,10 +314,10 @@ export function Lessons() {
             : 'Smaller tasks helped us review, but they did not finish the parent journey. Shared design foundations helped new features feel coherent. Now we are piloting a way for agents to keep shared assumptions current.'}
         </p>
         <p className="reading-qualification">
-          <strong>Retrospective · October 2–28, 2026.</strong> Earlier founder
-          field notes and an October 21 design reflection are joined by the
-          October 28 adoption of Moving Map Development as a working pilot. The
-          methodology is documented; its effects have not yet been measured.
+          <strong>Retrospective · October to December 2026.</strong> Earlier
+          founder field notes and an October 21 design reflection are joined by
+          the October 28 adoption of Moving Map Development as a working pilot.
+          The methodology is documented; its effects have not yet been measured.
           This is not a complete session audit, usability study, or productivity
           comparison. Private transcripts stay private.
         </p>
@@ -345,25 +346,16 @@ export function Lessons() {
           </button>
           <span>For browser Find or comparing the complete record.</span>
         </div>
+        <Reflections />
         <section className="lesson-status" aria-labelledby="checkpoint-status">
           <p className="eyebrow">Implementation status</p>
           <h2 id="checkpoint-status" data-nav-label="Implementation status">
-            The smaller checkpoint is still incomplete.
+            A local book now survives the journey.
           </h2>
           <p>
-            A saved fictional name and age lead to a freshly accepted plan, one
-            deterministic cover and ten text pages, exact-revision approval, and
-            the same immutable story reopened in protected Parent Mode. Reviewed
-            epic-branch slices exist; the complete assembled journey is not
-            demonstrated.
-          </p>
-          <p>
-            <strong>Limits remain:</strong> family isolation, stale-input
-            rejection, safe recovery, and essential finite output checks are
-            required. This is not usable Alpha, a completed sprint or epic,
-            general suitability certification, child publication, or real-family
-            provider/release approval. Deferred source-lifecycle work remains
-            future work.
+            We have read privately published AI text with local pictures. The
+            work remains adult-operated, fictional and limited to supported
+            examples.
           </p>
           <a href="#/sprint-three">Read the Sprint 3 boundary →</a>
         </section>
@@ -387,7 +379,7 @@ export function Lessons() {
           </section>
         )}
         <p className="reading-evidence-label">
-          Evidence &amp; lessons · seven chapters
+          October archive · seven chapters
         </p>
         {chapters.map((chapter, index) => (
           <section className="lesson-chapter" key={chapter.id}>
@@ -421,8 +413,8 @@ export function Lessons() {
                 task checks and manual epic CI. On November 3, we resumed
                 automatic, lightweight hosted checks on affected code PRs,
                 retaining full affected suites for ready epic checkpoints and
-                manual browser evidence. Documentation-only PRs can have no
-                runner because of path filters; an absent check is never a pass.
+                manual browser evidence. On December 24 we paused product
+                Actions and kept local checks and independent review.
               </p>
             )}
             {index === 2 && (
@@ -506,7 +498,7 @@ export function Lessons() {
                 </p>
                 <div className="lesson-compare">
                   <div>
-                    <h3>Before live generation</h3>
+                    <h3>Before live family generation</h3>
                     <p>
                       Settle the provider boundary, exactly which family context
                       may leave, quality and safety evidence, failure and

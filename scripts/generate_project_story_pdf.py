@@ -206,7 +206,7 @@ def rows_page(canvas: Canvas, total: int, n: int, section: str, title: str,
 
 
 def cover(canvas: Canvas, n: int, total: int) -> None:
-    page_base(canvas, n, total, "November 4, 2026 edition", INK, dark=True)
+    page_base(canvas, n, total, "December 28, 2026 edition", INK, dark=True)
     canvas.setFillColor(CORAL)
     canvas.circle(WIDTH - 112, HEIGHT - 138, 58, fill=1, stroke=0)
     canvas.setFillColor(SUN)
@@ -222,7 +222,7 @@ def cover(canvas: Canvas, n: int, total: int) -> None:
     )
     paragraph(
         canvas,
-        "A November 4 checkpoint: demonstrated synthetic Child Map and Discovery, protected fictional Story Studio and visual-story proofs, a still-open public AI demo, and newly verified CI and delivery evidence. No real-family release is claimed.",
+        "One evolving Child Map, a private collection of stories and games. In fictional trials we made new AI drafts, revised them, read a reviewed illustrated book and played three new games. Family release remains closed.",
         MARGIN, 414, 410,
         style("cover-copy", size=12.5, leading=18.5, color=SURFACE),
     )
@@ -240,7 +240,7 @@ def status(canvas: Canvas, n: int, total: int) -> None:
     y = page_title(
         canvas,
         "More integrated evidence. The Alpha gate is still open.",
-        "Sprint 2 passed its synthetic/local outcome. Sprint 3 has narrow fictional integration evidence; Sprint 4 has local visual approval/reopen proof. Sprint 5 and the Ari public AI demo remain open.",
+        "Sprint 2 demonstrated the local Child Map. Sprint 4 and Sprint 5 closed as engineering milestones. The family release decision and the public AI demo remain open.",
     )
     card(
         canvas, MARGIN, y - 34, 242, 210,
@@ -251,12 +251,12 @@ def status(canvas: Canvas, n: int, total: int) -> None:
     card(
         canvas, MARGIN + 274, y - 34, 242, 210,
         "Sprint 3",
-        "Protected editing and revisions exist. A separate, default-off fictional story preview reached development; a fixed synthetic local journey reached persisted approval and reopen. The normal accepted parent outcome remains open.",
+        "OpenRouter produced ten-page drafts from selected fictional details. We edited by hand, compared limited paragraph and page suggestions and restored a version after restart. General editing and assessment remain open.",
         fill=SURFACE, accent=CORAL, label="Partial / outcome open",
     )
     paragraph(
         canvas,
-        "A local fictional visual-story proof is not child publication. Neither a demo shell nor restored hosted CI means the private Alpha or real-family release gate has passed.",
+        "A parent can approve a story, publish a reviewed edition privately and withdraw it. Adults exercised these paths with fictional information.",
         MARGIN, 220, WIDTH - MARGIN * 2,
         style("status-quote", font=DISPLAY_BOLD, size=15.5, leading=20.5, color=PLUM),
     )
@@ -267,7 +267,7 @@ def purpose(canvas: Canvas, n: int, total: int) -> None:
     y = page_title(
         canvas,
         "A parent turns care and intent into a story a child can enjoy.",
-        "Tiny Custom Stories aims to make personalized learning playful and understandable while keeping technology bounded and worthy of family trust.",
+        "A Child Map maintained by a parent can shape both a bedtime story and the decisions in a game. Our goal is a collection that grows with each child.",
     )
     data = [
         ("Parents lead", "Choose purpose and permitted context, then review and approve. The system should never decide silently which family facts belong in a story.", SUN),
@@ -359,13 +359,13 @@ def sprint3(canvas: Canvas, n: int, total: int) -> None:
     rows_page(
         canvas, total, n, "Sprint 3 - Story Studio",
         "A working slice is progress, not the whole parent journey.",
-        "The October 14 reset narrowed the next outcome to one profile-only fictional offline story. Later developer-only experiments are separate, and the complete Sprint 3 gate is open.",
+        "In October we tested a single offline story. Choosing the suggested purpose by hand broke generation in December. Fixing it was the beginning of product testing.",
         [
             ("01", "Protected Story Studio", "Saved setup and purpose, direct page or cover editing, earlier-version restore, and review work have reached development."),
-            ("02", "Accepted smaller target", "A fresh plan, deterministic cover and ten text pages, checked exact-revision approval, and protected reopen form the accepted intermediate outcome."),
-            ("03", "Fictional AI preview", "October 20 checkpoints brought a default-off local preview with independent curated idea and feel choices. Candidates are unassessed and unsaved."),
-            ("04", "Bounded real local test", "An October 21 fixed-story test used the real local web app, API, and database to approve and reopen an immutable story after restart."),
-            ("05", "Epic-only mapping", "Later dormant mapping and optional-context contracts remain isolated on epic branches, not enabled production or family-data transfer."),
+            ("02", "A new brief", "Choose purpose, feeling, reading style and rhyme. Confirm the selected detail before requesting a draft. Checking progress should never order another story."),
+            ("03", "Genuine AI drafts", "Two different observations produced two new stories. A further reading-development request tested review, editing and restoration after restart."),
+            ("04", "A smaller change", "We saved and restored a reviewed AI page after restart. Real trials used page six. We tested the new page selector offline."),
+            ("05", "Post-Sprint 3", "Source withdrawal, historical copies and broader rewrites have separate work. An approved story can outlive its source."),
             ("06", "Outcome still open", "The complete normal journey, quality and safety evidence, provider clearance, and real-family release remain unproven."),
         ],
     )
@@ -375,14 +375,14 @@ def later_sprints(canvas: Canvas, n: int, total: int) -> None:
     rows_page(
         canvas, total, n, "Sprints 4, 5 and 5.5",
         "Pictures, a bookshelf, and a first glimpse of AI.",
-        "Three distinct outcomes follow Story Studio. Their status differs: one narrow visual proof, one child reader still ahead, and one early visitor demo that has not passed live-AI acceptance.",
+        "Sprint 4 and Sprint 5 closed on December 27. Private reading and anonymous generation have different safety and release requirements.",
         [
             ("01", "Sprint 4: visual language", "One versioned theme, recurring visual cast, planned scenes, and reusable code-built SVG rendering aim for a coherent cover and ten pages."),
-            ("02", "A protected visual proof", "By November 3, one fictional story had eleven drawings, saved review, recovered approval, and protected reopen on an integration epic branch."),
-            ("03", "Sprint 4 still open", "Story relevance, continuity, failures, family/deletion checks, performance bounds, and the final development checkpoint remain outstanding."),
-            ("04", "Sprint 5: child bookshelf", "Only parent-published approved bundles should appear in the child library and calm ten-page reader. Approval alone is not publication."),
-            ("05", "Sprint 5.5: meet Ari", "The planned pre-login demo uses a living fictional Child Map and two bounded story choices. Its example-only early interface is not fresh-AI proof."),
-            ("06", "Safe public AI is still gated", "Anonymous rate/concurrency/spend caps, honest cached fallback, no free text or saving, and colorful shared storybook pages need acceptance evidence."),
+            ("02", "From scene to drawing", "A local renderer used reviewed scene details for a meadow story. A separate AI planning attempt was withheld."),
+            ("03", "Exact edition review", "Review covered the approved text, cover, ten illustrations and their alternatives. Other settings need more work."),
+            ("04", "Sprint 5: child bookshelf", "A privately published edition opened at different text sizes, kept the reading position and could be withdrawn."),
+            ("05", "Sprint 5.5: meet Ari", "Four written examples explain the idea. Fresh-AI generation for anonymous visitors still needs abuse limits, budget controls and visual acceptance."),
+            ("06", "Sprint 7: Tiny Games", "Two Train games and one Garden game reached replay in separate fictional trials. The persistent studio still withholds game generation."),
         ],
     )
 
@@ -432,18 +432,21 @@ def roadmap(canvas: Canvas, n: int, total: int) -> None:
     page_base(canvas, n, total, "Outcome-gated roadmap")
     y = page_title(
         canvas,
-        "Eight checkpoints. Different levels of evidence.",
-        "The inserted Sprint 5.5 public demo sits between the child reader and private Alpha. Local sprint proofs, automatic PR CI and staged testing do not close the relevant acceptance or release gates.",
+        "Eleven milestones. Different levels of evidence.",
+        "Sprint 3.5 was proposed for logging and QA. Post-Sprint 3 is the actual milestone for optional context. Engineering closure leaves family release decisions open.",
     )
     items = [
-        ("00", "Foundation", "Proven", MINT),
-        ("01", "Accounts + parent mode", "Gate open", CORAL),
-        ("02", "Child Map + Discovery", "Synthetic", MINT),
-        ("03", "Story Studio", "Partial", SUN),
-        ("04", "Visual Theme System", "Local proof", SUN),
-        ("05", "Child library + reader", "Open", LAVENDER),
+        ("00", "Foundation", "Closed", MINT),
+        ("01", "Accounts + parent mode", "Open", CORAL),
+        ("02", "Child Map + data lifecycle", "Closed", MINT),
+        ("03", "Story creation", "Open", SUN),
+        ("03+", "Optional context + lifecycle", "Open", SUN),
+        ("04", "Visual Design System", "Closed", MINT),
+        ("05", "Child library + reader", "Closed", MINT),
         ("5.5", "Pre-login AI demo", "Open", CORAL),
-        ("06", "Alpha safety + release", "Gated", LAVENDER),
+        ("06", "Alpha safety + release", "Open", LAVENDER),
+        ("07", "AI-designed Tiny Games", "Open", SUN),
+        ("Inf", "Sprint Infinity / experiments", "Open", SUN),
     ]
     cursor = y - 23
     for number, title, state, fill in items:
@@ -454,10 +457,10 @@ def roadmap(canvas: Canvas, n: int, total: int) -> None:
         canvas.drawString(MARGIN, cursor - 24, number)
         paragraph(canvas, title, MARGIN + 50, cursor - 12, 290, CARD_TITLE)
         pill(canvas, state, WIDTH - MARGIN - 100, cursor - 30, fill, INK)
-        cursor -= 54
+        cursor -= 40
     paragraph(
         canvas,
-        "One reviewed slice is not a finished sprint. Fiction-only staging and any later invitation-only real-family testing carry distinct capability-specific clearance requirements.",
+        "All 17 Tiny Games issues closed. The milestone remains open. Qualified assessment and integration into the persistent studio still need work.",
         MARGIN, 75, WIDTH - MARGIN * 2, SMALL,
     )
 
@@ -467,13 +470,13 @@ def delivery(canvas: Canvas, n: int, total: int) -> None:
     y = page_title(
         canvas,
         "Work becomes evidence when its boundaries are clear.",
-        "This November 4 snapshot uses GitHub repository, PR/issue search, commit pagination and Actions totals. Cumulative activity is not a productivity score, a current-code pass rate, or evidence of release approval.",
+        "On December 23 we set out to close 90 open issues in a week. By December 27 we had finished 32 and turned to product testing. The numbers below cover the whole product repository.",
     )
     snapshot = DELIVERY_SNAPSHOT
     stats = [
         (f"{snapshot['commits']:,}", "commits", "development ancestry"),
         (f"{snapshot['pullRequestsCreated']:,}", "pull requests", "created"),
-        (f"{snapshot['pullRequestsMerged']:,}", "PRs merged", "reviewed + landed"),
+        (f"{snapshot['pullRequestsMerged']:,}", "PRs merged", "all target branches"),
         (f"{snapshot['issuesTracked']:,}", "issues", "tracked"),
         (f"{snapshot['taskIssues']:,}", "task issues", "implementation / validation"),
         (f"{snapshot['workflowRuns']:,}", "workflow runs", "historical Actions"),
@@ -500,12 +503,12 @@ def delivery(canvas: Canvas, n: int, total: int) -> None:
 
     paragraph(
         canvas,
-        f"{snapshot['plannedSprints']} named sprint checkpoints are mapped. "
+        f"{snapshot['milestones']} GitHub milestones are tracked. "
         f"{snapshot['closedIssues']:,} issues are closed and {snapshot['openIssues']:,} remain open. "
         f"The product repository has {snapshot['workflowDefinitions']} CI workflow files; "
         f"{snapshot['successfulWorkflowRuns']:,} of {snapshot['workflowRuns']:,} historical workflow runs completed successfully. "
         f"Of those runs, {snapshot['failedWorkflowRuns']:,} failed and {snapshot['cancelledWorkflowRuns']:,} were cancelled. "
-        "These include superseded builds and are not the current-code pass rate.",
+        "A further 33 had other statuses.",
         MARGIN,
         y - 268,
         usable,
@@ -516,7 +519,7 @@ def delivery(canvas: Canvas, n: int, total: int) -> None:
         canvas,
         "IDEA / EVIDENCE  ->  ACCEPTED DECISION  ->  OWNED ISSUE  ->  FOCUSED PR  ->  INDEPENDENT REVIEW  ->  EPIC CHECKPOINT  ->  ASSEMBLED OUTCOME",
         MARGIN,
-        y - 350,
+        y - 344,
         usable,
         style("delivery-loop", font=MONO, size=6.8, leading=10.5, color=PLUM),
     )
@@ -524,11 +527,11 @@ def delivery(canvas: Canvas, n: int, total: int) -> None:
     card(
         canvas,
         MARGIN,
-        y - 370,
+        y - 361,
         (usable - gap) / 2,
-        132,
+        116,
         "Small, explicit work",
-        "Reconcile the original parent journey before generating more Ready tasks. Give each issue an owner, evidence target, and route into a reviewed epic checkpoint.",
+        "One owner per outcome and one independent final review. In one nine-point stretch of subscription use, 16 PRs merged without closing another original issue.",
         fill=SURFACE,
         accent=SUN,
         label="Execution",
@@ -536,11 +539,11 @@ def delivery(canvas: Canvas, n: int, total: int) -> None:
     card(
         canvas,
         MARGIN + (usable - gap) / 2 + gap,
-        y - 370,
+        y - 361,
         (usable - gap) / 2,
-        132,
+        116,
         "Verification before completion",
-        "Affected code PRs now run automatic quick hosted checks; ready epic checkpoints run full suites. Browser evidence stays manual. Local tests and independent review still matter.",
+        "Product Actions paused December 24. We verify locally, record omissions, check both branches and keep release review separate. This website still uses its own hosted checks.",
         fill=SURFACE,
         accent=CORAL,
         label="Review",
@@ -715,21 +718,21 @@ def next_page(canvas: Canvas, n: int, total: int) -> None:
     y = page_title(
         canvas,
         "Prove the parent journey, not just the next PR.",
-        "Next steps still require integrated product, safety, and operational evidence. The November 4 checkpoint is not a deployed or real-family-ready service.",
+        "The December 28 goal is one persistent, adult-operated studio for fictional stories and games. A family invitation needs separate evidence and approval.",
         dark=True,
     )
     data = [
-        ("Finish the smaller Story Studio outcome", "Prove the profile-only plan to approved offline story through a normal protected parent journey. One fixed local demonstration is not enough.", SUN),
+            ("One studio", "Broaden the range of story choices, supervised edits and recovery. Bring games into the same studio after their own assessment checks pass.", SUN),
         ("Qualify real-family trust", "Settle provider transfer, privacy, child-safety, security, deletion, and independent release review before real family information is used.", MINT),
         ("Strengthen story quality", "Test age-fit, narrative causality, tone, consistency, review and bounded repair with fictional materials; do not overclaim certification.", MINT),
-        ("Finish visual and demo evidence", "Complete Sprint 4 relevance and recovery proof and Sprint 5.5 gated, colorful fictional AI demonstration. Neither is child publication.", SUN),
+            ("Beyond the meadow", "Extend local illustration to a wider range of scenes. Keep Ari’s anonymous demo separate until generation, cost controls and accessibility are verified.", SUN),
     ]
     for i, (title, body, accent) in enumerate(data):
         card(canvas, MARGIN + (i % 2) * 264, y - 30 - (i // 2) * 174,
              244, 150, title, body, fill=INK, accent=accent, dark=True, label="Focused next work")
     paragraph(
         canvas,
-        "Source trail: accepted sprint and design decisions; November 3-4 fictional visual/demo and CI evidence; founder design reflections; and November 4 GitHub REST totals. Public-safe summary only.",
+        "Based on December 28 Git history, GitHub totals, Alpha Delivery milestones, development trials and founder observations. No family release is authorized.",
         MARGIN, 166, WIDTH - MARGIN * 2, SMALL_DARK,
     )
 
@@ -759,7 +762,7 @@ PAGES = [
 def build() -> None:
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     canvas = Canvas(str(OUTPUT), pagesize=letter, pageCompression=1, invariant=1)
-    canvas.setTitle("Tiny Custom Stories - Public Project Story - November 4, 2026")
+    canvas.setTitle("Tiny Custom Stories - Public Project Story - December 28, 2026")
     canvas.setAuthor("Tiny Custom Stories")
     canvas.setSubject(
         "Public guide to the product, delivery evidence, Child Map and data-driven Discovery, "

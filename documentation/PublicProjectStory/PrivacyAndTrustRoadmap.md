@@ -1,6 +1,6 @@
 # Privacy and trust: the next layer of the product
 
-Planning checkpoint: October 12, 2026. Applicability scope updated October 13, 2026.
+December 28 update · Fictional development runs exercise selected privacy controls, including deletion review. Live parental verification, consent, provider copies, export, retention and real-family release still require evidence. The October planning record follows.
 
 **Status: planned work, with documentation and implementation tasks recorded in Sprint Infinity.** This is a public development record, not the application's Privacy Notice, legal advice, a compliance certification, or an announcement that these features have shipped.
 
@@ -64,4 +64,4 @@ No completed legal assessment, approved launch geography, live Privacy Notice, c
 
 This repository tells the development story. It is a separate surface from the family application, and its own technical collection must be assessed separately. This roadmap is not a substitute for either surface's applicable privacy disclosures.
 
-The existing website routes, dated activity statistics, and October 1 PDF companion are unchanged by this documentation checkpoint.
+See the [December roadmap](https://tinycustomstories.github.io/tiny-custom-stories-project-story/#/roadmap) for the current delivery picture.

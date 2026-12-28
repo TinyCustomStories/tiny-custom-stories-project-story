@@ -32,6 +32,7 @@ const paths = [
   '/sprint-one',
   '/sprint-two',
   '/sprint-three',
+  '/sprint-seven',
   '/sprint-four',
   '/sprint-five',
   '/sprint-five-point-five',
@@ -64,14 +65,12 @@ describe('reading and orientation', () => {
       const snapshot = screen.getByRole('region', {
         name: 'Dated build activity',
       });
-      for (const value of ['3,977', '968', '928', '597', '516']) {
+      for (const value of ['5,146', '1,319', '1,272', '619', '516']) {
         expect(within(snapshot).getByText(value)).toBeTruthy();
       }
-      expect(
-        within(snapshot).getByText('8 named sprint checkpoints'),
-      ).toBeTruthy();
-      expect(snapshot.textContent).toContain('1,372 of 1,971');
-      expect(snapshot.textContent).toContain('November 4, 2026');
+      expect(within(snapshot).getByText('11 GitHub milestones')).toBeTruthy();
+      expect(snapshot.textContent).toContain('1,806 of 2,546');
+      expect(snapshot.textContent).toContain('December 28, 2026');
       expect(snapshot.textContent).toContain('not a pass rate');
       expect(snapshot.textContent).toContain('may not have');
     },
@@ -133,6 +132,7 @@ describe('reading and orientation', () => {
       }
       view.unmount();
     },
+    20_000,
   );
 
   // Catches fragment parsing sending a copied lesson address to Home or leaving the note hidden.

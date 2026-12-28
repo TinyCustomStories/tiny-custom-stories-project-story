@@ -1794,7 +1794,8 @@ footer a {
   );
 }
 .architecture-explorer-frame {
-  height: clamp(36rem, 67vw, 55rem);
+  aspect-ratio: 2 / 1;
+  min-height: 12rem;
   margin-top: 2.5rem;
   overflow: hidden;
   border: 2px solid var(--color-surface);
@@ -2115,7 +2116,6 @@ footer a {
     box-shadow: 5px 6px 0 var(--color-expressive-sun);
   }
   .architecture-explorer-frame {
-    height: 34rem;
     margin-top: 2rem;
     box-shadow: 5px 6px 0 var(--color-expressive-coral);
   }

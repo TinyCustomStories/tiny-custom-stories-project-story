@@ -56,23 +56,23 @@ describe('public dependency explorer', () => {
     fireEvent.click(
       within(screen.getByRole('navigation', { name: 'Workstreams' })).getByRole(
         'button',
-        { name: /^Tiny Games/ },
+        { name: /^Privacy/ },
       ),
     );
     fireEvent.change(screen.getByRole('combobox', { name: 'Board status' }), {
-      target: { value: 'Todo' },
+      target: { value: 'Blocked' },
     });
     expect(cards.getAllByRole('button')).toHaveLength(
       snapshot.items.filter(
         ({ workstream, status }) =>
-          workstream === 'Tiny Games' && status === 'Todo',
+          workstream === 'Privacy & Trust' && status === 'Blocked',
       ).length,
     );
     fireEvent.change(screen.getByRole('searchbox', { name: 'Find an issue' }), {
-      target: { value: '#1695' },
+      target: { value: '#1221' },
     });
     expect(cards.getAllByRole('button')).toHaveLength(1);
-    expect(cards.getByRole('button', { name: /^#1695/ })).toBeTruthy();
+    expect(cards.getByRole('button', { name: /^#1221/ })).toBeTruthy();
   });
 
   it('traces arrow directions and both dependency types across clickable cards', () => {
@@ -80,28 +80,28 @@ describe('public dependency explorer', () => {
     const workstreams = within(
       screen.getByRole('navigation', { name: 'Workstreams' }),
     );
-    fireEvent.click(workstreams.getByRole('button', { name: /^Tiny Games/ }));
+    fireEvent.click(workstreams.getByRole('button', { name: /^Privacy/ }));
     const graph = screen.getByRole('region', { name: 'Dependency diagram' });
     expect(
       graph.querySelector(
-        'path[data-from="1694"][data-to="1695"][data-kind="start"]',
+        'path[data-from="1219"][data-to="1221"][data-kind="start"]',
       ),
     ).toBeTruthy();
     expect(
       graph.querySelector(
-        'path[data-from="1695"][data-to="1685"][data-kind="outcome"]',
+        'path[data-from="1221"][data-to="1224"][data-kind="outcome"]',
       ),
     ).toBeTruthy();
-    fireEvent.click(within(graph).getByRole('button', { name: /^#1695/ }));
+    fireEvent.click(within(graph).getByRole('button', { name: /^#1221/ }));
     const detail = within(
       screen.getByRole('complementary', { name: 'Issue details' }),
     );
-    expect(detail.getByRole('heading', { name: /^#1695/ })).toBeTruthy();
+    expect(detail.getByRole('heading', { name: /^#1221/ })).toBeTruthy();
     expect(
       detail.getByRole('heading', { name: 'Before this can start' }),
     ).toBeTruthy();
-    fireEvent.click(detail.getByRole('button', { name: /^#1694/ }));
-    expect(detail.getByRole('heading', { name: /^#1694/ })).toBeTruthy();
+    fireEvent.click(detail.getByRole('button', { name: /^#1219/ }));
+    expect(detail.getByRole('heading', { name: /^#1219/ })).toBeTruthy();
     expect(detail.getByText(/details are private/)).toBeTruthy();
   });
 });

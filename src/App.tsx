@@ -1,9 +1,22 @@
+import {
+  Snapshot,
+  ProductTurn,
+  StudioTrial,
+  PictureNotes,
+  DeliveryChapter,
+  NextSteps,
+} from './December';
 import React from 'react';
 import { ReadingPage, ReadingContext, type ReadingMode } from './ReadingPage';
 import { Lessons } from './Lessons';
 import { DependencyExplorer } from './DependencyExplorer';
 import { MovingMapArticle } from './MovingMapArticle';
-import { SprintFour, SprintFive, SprintFivePointFive } from './LaterSprints';
+import {
+  SprintSeven,
+  SprintFour,
+  SprintFive,
+  SprintFivePointFive,
+} from './LaterSprints';
 import deliverySnapshot from './delivery-snapshot.json';
 import {
   designPrinciples,
@@ -29,6 +42,7 @@ type Route =
   | '/sprint-two'
   | '/sprint-three'
   | '/sprint-four'
+  | '/sprint-seven'
   | '/sprint-five'
   | '/sprint-five-point-five'
   | '/design'
@@ -52,6 +66,7 @@ const routes: Record<Route, string> = {
   '/sprint-three': 'Sprint 3',
   '/sprint-four': 'Sprint 4',
   '/sprint-five': 'Sprint 5',
+  '/sprint-seven': 'Sprint 7',
   '/sprint-five-point-five': 'Sprint 5.5',
   '/design': 'Design',
   '/questions': 'Open questions',
@@ -100,11 +115,12 @@ const routeDescriptions: Record<Exclude<Route, '/'>, string> = {
   '/sprint-two':
     'How the accepted synthetic/local temporal Child Map and deterministic Discovery outcome was demonstrated while real-family release remains separately gated.',
   '/sprint-three':
-    'How accepted Story capability boundaries are becoming a protected authoring workspace while generation and approval remain unfinished.',
+    'How accepted Story capability boundaries are becoming a protected authoring workspace with limited AI drafting, approval and recovery.',
   '/sprint-four':
     'The versioned visual theme, code-built illustrations, synthetic parent approval evidence, and remaining story-relevance gates.',
   '/sprint-five':
     'Why publishing and reading approved stories safely belongs in a separate child-facing library and reader sprint.',
+  '/sprint-seven': 'Train and Garden trials, replay and safety review.',
   '/sprint-five-point-five':
     'The fictional Ari pre-login AI demo, bounded choices, safety budgets, visual design corrections, and unfinished acceptance.',
   '/design':
@@ -211,20 +227,17 @@ function Home() {
       <section className="hero section" aria-labelledby="hero-title">
         <div className="hero-copy">
           <p className="eyebrow">
-            A public project story · updated November 4, 2026
+            A public project story · updated December 28, 2026
           </p>
           <h1 id="hero-title">
             Stories built <span className="scribble">with care,</span> not just
             code.
           </h1>
           <p className="hero-lede">
-            Tiny Custom Stories has grown from a personalized-story idea into a
-            parent-controlled learning product with a demonstrated synthetic and
-            local Child Map outcome, data-driven Discovery, a protected Story
-            Studio with editing and revision flows, a gated fictional-story
-            preview experiment, a synthetic illustrated-story approval
-            checkpoint, and work on a bounded pre-login AI demo. Child-library
-            publication and complete Alpha approval remain unfinished.
+            We are building a collection of stories and games that grows with
+            each child. A parent tends the Child Map. In local testing with
+            fictional details, we can now follow a new AI story from a plan to a
+            privately published book.
           </p>
           <div className="hero-actions">
             <Link className="button button-dark" to="/development">
@@ -268,36 +281,7 @@ function Home() {
         </div>
       </section>
 
-      <section
-        className="status-strip section"
-        aria-label="Current project status"
-      >
-        <p>
-          <span aria-hidden="true">●</span> Sprint 0 is demonstrated. Sprint 1
-          remains evidence-gated. Sprint 2's accepted synthetic/local outcome
-          was demonstrated on October 4.
-        </p>
-        <p>
-          Sprint 3 still uses a{' '}
-          <strong>synthetic-only sequencing exception</strong>. An opt-in,
-          fictional-only candidate preview with independently selected story
-          idea and feel reached development on October 20. A separate narrow
-          local exercise approved and reopened a fixed synthetic story through
-          real application storage. Neither proves the complete accepted parent
-          journey or a safe live-model story. Epic integration, family release
-          gates, and the separate Visual Theme System outcome remain open.
-        </p>
-        <p>
-          November 4 update: Sprint 4 has a local protected visual-version
-          approval/reopen proof, but its integrated outcome remains open. Sprint
-          5's child library and reader are later work. Sprint 5.5's pre-login
-          Ari demo has an early shell; fresh AI, storybook color, abuse limits,
-          and complete journey acceptance are not yet proved.
-        </p>
-        <Link to="/development">
-          Read the current development story <span aria-hidden="true">→</span>
-        </Link>
-      </section>
+      <Snapshot />
 
       <section
         className="section architecture-teaser"
@@ -391,16 +375,16 @@ function StoryHome() {
       <section className="hero section" aria-labelledby="story-hero-title">
         <div className="hero-copy">
           <p className="eyebrow">
-            Story mode · a public project story · November 2026
+            Story mode · a public project story · December 28, 2026
           </p>
           <h1 id="story-hero-title">
             Stories that know more than your kid’s name.
           </h1>
           <p className="hero-lede">
-            Most personalized stories know a name, an age, and maybe that a
-            child likes dinosaurs. Tiny Custom Stories started with a question:
-            what if a story could remember the small things that actually make a
-            child feel like themselves, without trying to know everything?
+            What if a story could remember a small thing your child cared about
+            last Tuesday? We started with a personalized book. Now we’re trying
+            to build a collection of stories and games that changes as a child
+            grows.
           </p>
           <div className="hero-actions">
             <Link className="button button-dark" to="/product">
@@ -441,32 +425,7 @@ function StoryHome() {
         </div>
       </section>
 
-      <section
-        className="status-strip section"
-        aria-label="Current project status"
-      >
-        <p>
-          <span aria-hidden="true">●</span> The Child Map and Discovery have a
-          demonstrated synthetic/local outcome.
-        </p>
-        <p>
-          Story Studio can save a parent's choices, edit pages, and restore
-          earlier versions. A protected fictional preview with curated
-          story-idea and reading-feel choices is now in development. A fixed
-          synthetic local approval/reopen exercise has also been observed, but
-          the accepted profile-only offline journey and real-family release
-          remain unverified.
-        </p>
-        <p>
-          The next chapters are visible too: a Sprint 4 illustrated-story
-          milestone, a still-open Sprint 5 child reader, and a Sprint 5.5 public
-          demo being built around fictional Ari, bounded AI use, and a more
-          colorful reading experience.
-        </p>
-        <Link to="/development">
-          Where we really are <span aria-hidden="true">→</span>
-        </Link>
-      </section>
+      <Snapshot />
 
       <section className="section story-section">
         <div className="sprint-chapter-intro">
@@ -645,6 +604,7 @@ function StoryProduct() {
         </p>
       </PageIntro>
 
+      <ProductTurn />
       <section className="section story-section">
         <div className="sprint-chapter-intro">
           <p className="eyebrow">Now give the story a little life</p>
@@ -680,9 +640,8 @@ function StoryProduct() {
             <span>02</span>
             <h3>Discovery asks gently</h3>
             <p>
-              Instead of 73 onboarding questions, the product can surface a
-              useful question or let a parent add a note when something happens.
-              The map grows over time.
+              During a visit the product can surface a useful question or let a
+              parent add a note when something happens. The map grows over time.
             </p>
           </article>
           <article className="story-beat">
@@ -819,9 +778,9 @@ function StoryJourney() {
         title="Follow one bedtime story all the way through."
       >
         <p>
-          The easiest way to understand Tiny Custom Stories is not through an
-          architecture diagram. It is to follow one parent trying to make one
-          useful story for one kid.
+          Imagine this bedtime. Maya’s story describes the experience we are
+          aiming for. Below it, the studio trial shows exactly what we could do
+          with fictional information.
         </p>
       </PageIntro>
 
@@ -880,6 +839,10 @@ function StoryJourney() {
           </p>
         </div>
       </section>
+      <section className="section">
+        <StudioTrial />
+      </section>
+      <PictureNotes />
     </ReadingPage>
   );
 }
@@ -892,13 +855,95 @@ function PrivacyTrustCheckpoint() {
       <p>Children's information deserves more than a reassuring paragraph.</p>
       <p>We are documenting actual data uses before promising safeguards.</p>
       <p>US, EU/EEA, UK, and India are research, not launch markets.</p>
-      <p>Notices, consent, rights, and retention work is still planned.</p>
+      <p>
+        Fictional privacy controls exist. Real consent and rights operations
+        remain unfinished.
+      </p>
       <p>Qualified privacy, security, and child-safety review is required.</p>
       <p>Real-family Alpha use has not been approved.</p>
       <p>
         <Link to="/roadmap">See the Privacy &amp; Trust plan →</Link>
       </p>
     </div>
+  );
+}
+
+function SprintRecord() {
+  const chapters: [Route, string, string, string][] = [
+    [
+      '/sprint-one',
+      '1',
+      'Accounts & protected parent mode',
+      'Still open. We need evidence of who gets in and who stays out.',
+    ],
+    [
+      '/sprint-two',
+      '2',
+      'Child Map & data lifecycle',
+      'October 4 · A fictional family exercised memory, Discovery and deletion locally.',
+    ],
+    [
+      '/sprint-three',
+      '3',
+      'Story creation vertical slice',
+      'From the October scope reset to December’s persistent AI drafts. Four issues remain open.',
+    ],
+    [
+      '/sprint-four',
+      '4',
+      'Visual Design System',
+      'Closed December 27 · A shared theme, a cast and individual scenes.',
+    ],
+    [
+      '/sprint-five',
+      '5',
+      'Child Library & Reader',
+      'Closed December 27 · Private publication, reading and withdrawal tested with fiction.',
+    ],
+    [
+      '/sprint-five-point-five',
+      '5.5',
+      'Public Story Demo',
+      'Four written examples. Anonymous AI generation remains open.',
+    ],
+    [
+      '/sprint-seven',
+      '7',
+      'AI-designed Tiny Games',
+      'December 17 · Train and Garden integrated. The milestone remains open.',
+    ],
+  ];
+  return (
+    <>
+      <div className="sprint-chapter-intro">
+        <p className="eyebrow">Development record · December 28</p>
+        <h2 data-reading-key="sprint-record">The order we learned things in</h2>
+        <p>
+          Work overlapped. Sprint 0 established the product and technical
+          foundation. Post-Sprint 3 tracks optional context and what happens
+          when sources change. Sprint 3.5 was a proposal for logging and QA. It
+          never became a GitHub milestone.
+        </p>
+        <p>
+          Sprint 6 covers Alpha safety and release readiness. It remains open
+          while we experiment with games. Sprint Infinity collects bugs and
+          experiments across milestones.{' '}
+          <a href="#/roadmap?section=sprint-gates">
+            See all milestone counts →
+          </a>
+        </p>
+      </div>
+      <div className="sprint-chapter-grid" aria-label="Sprint chapters">
+        {chapters.map(([path, n, title, note]) => (
+          <Link className="sprint-chapter-card" key={path} to={path}>
+            <p className="eyebrow">Sprint {n}</p>
+            <h3>{title}</h3>
+            <p>{note}</p>
+            <b>Read Sprint {n} →</b>
+          </Link>
+        ))}
+      </div>
+    </>
   );
 }
 
@@ -925,28 +970,20 @@ function StoryDevelopment() {
       'Once family context exists, generation needs a permission boundary. Once generation can be wrong, stories need drafts, editing, revision history, restore, and approval. Story Studio became a workflow instead of a button.',
     ],
     [
-      'A story plan is becoming something a parent can review',
-      'The first protected review and recovery steps are now in the Story Creation epic branch. A parent can inspect the saved plan and explicitly accept it. That is a useful step, but it is not a finished, generated story.',
+      'Our first pictures barely moved the story forward',
+      'Early doodles proved we could draw ten pictures. We needed the same cast and a changing scene that actually followed the words. A reviewed local book finally did both.',
     ],
     [
-      'We tried drawing whole stories with simple code',
-      'Two fictional books let us test geometric doodles across a cover and ten pages each. It is cheaper and easier to control than one image prompt per page, but long passages and unusual scenes still need better layouts.',
+      'The shelf needed a separate decision',
+      'We could approve a version without publishing it. Later we could withdraw an illustrated edition from the Reader and keep the parent’s approved story.',
     ],
     [
-      'One illustrated-story journey became recoverable',
-      'Sprint 4 now has a local fictional cover-and-ten-page proof: review, recovery, immutable approval, and protected reopen. It still needs visual relevance and integration evidence before the full outcome is passed.',
+      'The Child Map found a second use',
+      'A note about watching insects became a decision about which one to follow. Tiny Games made us ask what happened on every path a player could take.',
     ],
     [
-      'The child bookshelf remained a different job',
-      'Sprint 5 protects the difference between a parent approving a story and a child being allowed to read it. Publication, the calm library, and the page reader stay behind their own evidence gates.',
-    ],
-    [
-      'A demo should explain the product without an account',
-      'Sprint 5.5 is testing a fictional Ari Child Map with a couple of story choices and gated fresh AI. The early demo exposed an important gap: color on controls is not the same as a colorful storybook.',
-    ],
-    [
-      'The next frontier is less theoretical',
-      'Staging and invite-only testing can be pursued as separately gated increments; neither an attractive demo nor synthetic evidence permits real-family use without release checks.',
+      'December changed our test',
+      'We stopped chasing a pile of merges and tried making a book. One ordinary choice broke the first walkthrough. Then we tried real AI drafts in a studio that remembered our work.',
     ],
   ];
 
@@ -993,83 +1030,10 @@ function StoryDevelopment() {
 
         <PrivacyTrustCheckpoint />
 
-        <div className="sprint-chapter-intro">
-          <p className="eyebrow">The engineering chapters underneath</p>
-          <h2 data-reading-key="sprint-record">
-            If you want the receipts, the sprint record is still here.
-          </h2>
-          <p>
-            Story mode explains why the product changed. These chapters preserve
-            the more exact implementation and outcome-gate history.
-          </p>
-        </div>
-
-        <div className="sprint-chapter-grid" aria-label="Sprint chapters">
-          <Link to="/sprint-one" className="sprint-chapter-card">
-            <span>01</span>
-            <p className="eyebrow">Family authority</p>
-            <h3>Sprint 1</h3>
-            <p>
-              The point where “this is for children” forced us to get serious
-              about child mode, protected parent work, expiry, recovery, and
-              server-side authority.
-            </p>
-            <b>Read the technical chapter →</b>
-          </Link>
-          <Link to="/sprint-two" className="sprint-chapter-card">
-            <span>02</span>
-            <p className="eyebrow">Memory that changes</p>
-            <h3>Sprint 2</h3>
-            <p>
-              The Child Map became temporal, Discovery became data-driven, and
-              deletion/private-media behavior had to work together rather than
-              in isolation.
-            </p>
-            <b>Read the technical chapter →</b>
-          </Link>
-          <Link to="/sprint-three" className="sprint-chapter-card">
-            <span>03</span>
-            <p className="eyebrow">Creation without magic</p>
-            <h3>Sprint 3</h3>
-            <p>
-              A growing backlog led to a scope reset: finish one fictional
-              plan-to-approved-story journey before reopening optional context
-              and advanced revision capabilities.
-            </p>
-            <b>Read the technical chapter →</b>
-          </Link>
-          <Link to="/sprint-four" className="sprint-chapter-card">
-            <span>04</span>
-            <p className="eyebrow">Coherent visual stories</p>
-            <h3>Sprint 4</h3>
-            <p>
-              Reusable doodles became versioned themes, scenes, and parent
-              review. One fictional illustrated book was approved and reopened;
-              the full evidence gate is still open.
-            </p>
-            <b>Read the technical chapter →</b>
-          </Link>
-          <Link to="/sprint-five" className="sprint-chapter-card">
-            <span>05</span>
-            <p className="eyebrow">A calm child bookshelf</p>
-            <h3>Sprint 5</h3>
-            <p>
-              Approved stories still need explicit publication, a protected
-              library, and a clear ten-page reader. This is later work.
-            </p>
-            <b>Read the technical chapter →</b>
-          </Link>
-          <Link to="/sprint-five-point-five" className="sprint-chapter-card">
-            <span>05.5</span>
-            <p className="eyebrow">Try before signup</p>
-            <h3>Sprint 5.5</h3>
-            <p>
-              Meet fictional Ari, choose an idea and mood, and discover why a
-              living Child Map matters. The fresh-AI demo is not yet accepted.
-            </p>
-            <b>Read the technical chapter →</b>
-          </Link>
-        </div>
+        <SprintRecord />
+        <a href="#/delivery?section=december">
+          The December delivery experiment →
+        </a>
 
         <div className="reading-panel">
           <h2>Inspect the working record.</h2>
@@ -1112,31 +1076,22 @@ function StoryArchitecture() {
           evidence earns them.
         </p>
       </PageIntro>
-      <section
-        className="section delivery-section"
-        aria-label="Current synthetic architecture checkpoint"
-      >
-        <div className="reading-panel">
-          <p className="eyebrow">October 21 status · partial implementation</p>
-          <h2>The current checkpoint is narrow and incomplete.</h2>
-          <p>
-            The accepted target uses a saved fictional profile and an explicitly
-            accepted plan. Generation and checking supply a candidate; Story
-            Lifecycle owns application, revisions, and approval. Protected
-            readers reopen an immutable approved version. Reviewed epic slices
-            and a bounded fixed-story local persistence exercise exist, but the
-            normal complete parent journey remains unverified and not every epic
-            slice is in development.
-          </p>
-          <p>
-            Optional Child Map context and source cleanup stay outside this
-            checkpoint. Their exclusion must be enforced by both the server and
-            interface. The deterministic offline path is separate from the
-            default-off, Development-only fictional provider preview now on
-            development. That preview returns an unassessed, unsaved candidate
-            and cannot approve, publish, or authorize real-family transfer.
-          </p>
-        </div>
+      <section className="section">
+        <p className="eyebrow">December 28 · Two kinds of evidence</p>
+        <h2 id="architecture-now">A story can cross the boundary twice.</h2>
+        <p>
+          The app sends only the selected fictional detail and approved brief
+          for a bounded request. A candidate comes back to a private review.
+          Independent assessment can withhold it. Even a parent-approved version
+          needs its own reviewed artwork and a separate decision to put it on
+          the shelf.
+        </p>
+        <p>
+          The persistent AI studio and disposable offline examples use different
+          stores and permissions. A game has its own design checks, player and
+          safety review. A verdict about ten pages cannot cover every branch of
+          a game.
+        </p>
       </section>
 
       <section className="section story-section">
@@ -1271,6 +1226,7 @@ function StoryHowWeBuild() {
       </PageIntro>
 
       <section className="section delivery-section">
+        <DeliveryChapter />
         <BuildActivity />
 
         <div className="sprint-chapter-intro">
@@ -1333,11 +1289,10 @@ function StoryHowWeBuild() {
             <span>05</span>
             <h3>Tests are evidence, not religious artifacts</h3>
             <p>
-              We first cut costly hosted checks to recover the Actions budget.
-              On November 3 we brought automatic CI back for affected code PRs:
-              lightweight checks run on normal tasks, fuller suites run on ready
-              epic checkpoints, and browser runs remain manual. A
-              documentation-only PR may correctly have no product workflow.
+              The November return to automatic checks used scarce hosted
+              minutes. On December 24 we paused GitHub Actions across the
+              product repository. Every change still needs proportionate local
+              verification and independent review.
             </p>
           </article>
           <article className="story-beat">
@@ -1559,7 +1514,7 @@ function StoryLibrary() {
               The PDF is a snapshot. The website is the living version.
             </h2>
             <p>
-              The portable 18-page dossier now reflects the November 4 public
+              The portable 18-page dossier now reflects the December 28 public
               checkpoint, including sprint and delivery evidence. The responsive
               site remains the best place for the evolving story, accessible
               navigation, and later updates.
@@ -1593,6 +1548,7 @@ function Product() {
         </p>
       </PageIntro>
 
+      <ProductTurn />
       <section className="section story-section">
         <div
           className="architecture-sketch"
@@ -1698,13 +1654,13 @@ function Product() {
             <p>
               Ideally boring in the best way: a calm shelf of finished stories
               the family chose to make visible. No infinite feed. No secret
-              profile controls. Just the stories.
+              profile controls. A game starts through a separate handoff.
             </p>
           </article>
         </div>
 
         <p className="public-boundary-note">
-          The private Alpha is still being built. The current work proves the
+          The private Alpha is still being built. Local trials exercise the
           family boundary, Child Map/Discovery behavior, and parts of Story
           Studio before claiming the complete AI story experience.{' '}
           <Link to="/journey">See how the hand-offs work →</Link>
@@ -1734,7 +1690,7 @@ function Journey() {
     ],
     [
       '5. Approval creates a stable version',
-      'Story Lifecycle owns the approved Story version. Child-visible publication and the illustrated reading experience remain later outcome gates.',
+      'Story Lifecycle preserves the approved version. A separate parent decision publishes an eligible illustrated edition. The Reader loses access when it is withdrawn.',
     ],
   ];
 
@@ -1799,42 +1755,15 @@ function Journey() {
           </Definition>
         </div>
       </section>
+      <section className="section">
+        <StudioTrial />
+      </section>
+      <PictureNotes />
     </ReadingPage>
   );
 }
 
 function Development() {
-  const moments = [
-    [
-      'Sprint 0 · demonstrated',
-      'The project replaced assumptions with a documented product direction, accepted architecture, clean React/Vite and ASP.NET Core foundations, CI, contracts, and browser evidence.',
-    ],
-    [
-      'Sprint 1 · implemented deeply, gate still open',
-      'Accounts, child-safe default mode, protected parent entry, expiry, recovery, isolation, accessibility, and end-to-end evidence were built. A required provider proof remains unresolved, so the outcome gate stays open.',
-    ],
-    [
-      'Sprint 2 · synthetic/local outcome demonstrated',
-      'The temporal Child Map, deterministic Discovery, private-media and deletion lifecycle, accessibility evidence, and assembled local journey now satisfy the accepted synthetic/local outcome. Qualified real-family release review remains a later gate.',
-    ],
-    [
-      'Sprint 3 · a smaller checkpoint after a difficult scope reset',
-      'The accepted intermediate target remains profile-only Fun & Fantasy with deterministic offline text, exact-revision approval, and protected reopen. Epic-branch slices exist. October 20 development checkpoints added a separate default-off fictional preview with idea/feel choices; an October 21 local fixed-story exercise reached persisted approval/reopen. Neither is full accepted end-to-end proof. Optional context and advanced editing remain deferred from that intermediate checkpoint.',
-    ],
-    [
-      'Sprint 4 · protected illustrated-story checkpoint proved; gate open',
-      'Following early SVG/doodle trials, a November 3 local synthetic exercise produced one cover and ten drawings, recovered review state, pinned immutable approval, and reopened the approved version. Story relevance, partial-failure and isolation evidence, measurements, and development integration remain open.',
-    ],
-    [
-      'Sprint 5 · child library and reader are later work',
-      'Explicit publication, a read-only cover-led library, and a ten-page reader must consume a pinned approved text-and-visual bundle. These are not proved by Sprint 4 approval and remain open.',
-    ],
-    [
-      'Sprint 5.5 · public Ari AI demo is in progress',
-      'An early logged-out example shell exists. The accepted visitor journey adds a living fictional Child Map, two bounded choices, gated fresh AI, truthful fallback, visually colorful shared storybook pages, and signup handoff. The full demo, abuse limits, and design acceptance remain open.',
-    ],
-  ];
-
   return (
     <ReadingPage>
       <PageIntro
@@ -1842,113 +1771,18 @@ function Development() {
         title="Better questions shaped the architecture."
       >
         <p>
-          The project did not move in a straight line from “idea” to “features.”
-          Each sprint exposed a boundary that needed to become clearer: first
-          family authority, then evolving child context, then the difference
-          between Story truth, context permission, generation, and visual
-          continuity. The October 14 scope reset narrowed the next demonstration
-          to one fictional, parent-operated story journey. Subsequent epic
-          merges add accepted-plan input, offline generation/checking, initial
-          story application, and approved-version reading. A separate
-          Development-only fictional preview with idea/feel choices and a narrow
-          fixed-story local approval/reopen exercise now add evidence, but the
-          full accepted outcome still needs proof. Beyond that chapter, Sprint 4
-          now has a narrow synthetic illustrated-story approval/reopen proof,
-          Sprint 5 remains a later child reader, and Sprint 5.5 is the
-          unfinished logged-out Ari AI demonstration.
+          In October we narrowed Story Studio to one offline book. By December
+          we could test dynamic text, restore revisions and publish an
+          illustrated edition in isolation. The roadmap still separates each
+          engineering result from release acceptance.
         </p>
       </PageIntro>
 
       <section className="section sprint-section">
-        <ol className="boundary-grid">
-          {moments.map(([title, detail], index) => (
-            <li key={title}>
-              <span>{String(index).padStart(2, '0')}</span>
-              <h3>{title}</h3>
-              <p>{detail}</p>
-            </li>
-          ))}
-        </ol>
-
-        <div className="sprint-chapter-intro">
-          <p className="eyebrow">Sprint chapters</p>
-          <h2 data-reading-key="sprint-record">
-            Six chapters, different kinds of evidence.
-          </h2>
-          <p>
-            Sprint 1 keeps its original deep link. All chapters now live here,
-            including the visual-story work in Sprint 4, the planned Sprint 5
-            bookshelf, and the deliberately inserted Sprint 5.5 public demo. The
-            labels distinguish a local proof from a finished capability.
-          </p>
-        </div>
-
-        <div className="sprint-chapter-grid" aria-label="Sprint chapters">
-          <Link to="/sprint-one" className="sprint-chapter-card">
-            <span>01</span>
-            <p className="eyebrow">Implemented deeply · gate open</p>
-            <h3>Sprint 1</h3>
-            <p>
-              Accounts, child-safe default mode, protected parent access,
-              expiry, recovery, accessibility, and boundary evidence.
-            </p>
-            <b>Read Sprint 1 →</b>
-          </Link>
-          <Link to="/sprint-two" className="sprint-chapter-card">
-            <span>02</span>
-            <p className="eyebrow">Synthetic/local outcome demonstrated</p>
-            <h3>Sprint 2</h3>
-            <p>
-              Temporal Child Map, data-driven Discovery, lifecycle/deletion
-              evidence, and a separate qualified real-family release boundary.
-            </p>
-            <b>Read Sprint 2 →</b>
-          </Link>
-          <Link to="/sprint-three" className="sprint-chapter-card">
-            <span>03</span>
-            <p className="eyebrow">Reduced checkpoint underway · gate open</p>
-            <h3>Sprint 3</h3>
-            <p>
-              Profile-only plan acceptance, offline
-              generation/checking/application, and approved-version reading have
-              epic implementations. The reduced end-to-end demonstration remains
-              unverified.
-            </p>
-            <b>Read Sprint 3 →</b>
-          </Link>
-          <Link to="/sprint-four" className="sprint-chapter-card">
-            <span>04</span>
-            <p className="eyebrow">Protected visual proof · gate open</p>
-            <h3>Sprint 4</h3>
-            <p>
-              One fictional illustrated story has a saved visual version and
-              immutable approval/reopen evidence. Relevance and integration
-              gates remain open.
-            </p>
-            <b>Read Sprint 4 →</b>
-          </Link>
-          <Link to="/sprint-five" className="sprint-chapter-card">
-            <span>05</span>
-            <p className="eyebrow">Child-facing outcome still open</p>
-            <h3>Sprint 5</h3>
-            <p>
-              Explicit publication, the safe responsive story library, and the
-              shared ten-page reader are later Alpha capabilities.
-            </p>
-            <b>Read Sprint 5 →</b>
-          </Link>
-          <Link to="/sprint-five-point-five" className="sprint-chapter-card">
-            <span>05.5</span>
-            <p className="eyebrow">Public discovery checkpoint underway</p>
-            <h3>Sprint 5.5</h3>
-            <p>
-              Fictional Ari, controlled choices, anonymous AI safeguards,
-              truthful fallback, and colorful storybook reading. Early shell
-              only; full outcome remains open.
-            </p>
-            <b>Read Sprint 5.5 →</b>
-          </Link>
-        </div>
+        <SprintRecord />
+        <a href="#/delivery?section=december">
+          The December delivery experiment →
+        </a>
 
         <PrivacyTrustCheckpoint />
 
@@ -2016,6 +1850,9 @@ function BuildActivity() {
       'CI workflows',
       'main product definitions',
     ],
+    [deliverySnapshot.epics, 'epic issues', 'grouping related work'],
+    [deliverySnapshot.authors, 'author names', 'Git history'],
+    [deliverySnapshot.codexMerges, 'Codex branch merges', 'by branch name'],
   ] as const;
 
   return (
@@ -2040,23 +1877,22 @@ function BuildActivity() {
       <div className="stat-grid" aria-label="Repository activity snapshot">
         {stats.map(([value, label, detail]) => (
           <article className="stat-card" key={label + detail}>
-            <strong>{value.toLocaleString()}</strong>
+            <strong>{value.toLocaleString('en-US')}</strong>
             <h3>{label === 'pull requests' ? `${label} ${detail}` : label}</h3>
-            <p>{detail}</p>
+            <p>{label === 'pull requests' ? 'all target branches' : detail}</p>
           </article>
         ))}
       </div>
-
       <div className="delivery-detail-grid">
         <article>
           <p className="eyebrow">Work decomposition</p>
-          <h2>{deliverySnapshot.plannedSprints} named sprint checkpoints</h2>
+          <h2>{deliverySnapshot.milestones} GitHub milestones</h2>
           <p>
-            {deliverySnapshot.closedIssues.toLocaleString()} issues are closed
-            and {deliverySnapshot.openIssues.toLocaleString()} remain open. The
-            backlog is intentionally detailed: task count makes dependencies,
-            acceptance criteria, evidence, and ownership explicit rather than
-            acting as a productivity score.
+            {deliverySnapshot.closedIssues} issues are closed, including{' '}
+            {deliverySnapshot.completedIssues} marked completed, two marked not
+            planned and one duplicate. {deliverySnapshot.openIssues} remain
+            open. Task and epic labels describe subsets. A parent issue and its
+            subtasks can all close for one journey.
           </p>
         </article>
         <article>
@@ -2065,30 +1901,34 @@ function BuildActivity() {
             {deliverySnapshot.workflowDefinitions} main product CI workflows
           </h2>
           <p>
-            Repository-wide workflow-run history was last fully verified on{' '}
-            {deliverySnapshot.workflowRunsSnapshotDate}:{' '}
-            {deliverySnapshot.successfulWorkflowRuns.toLocaleString()} of{' '}
-            {deliverySnapshot.workflowRuns.toLocaleString()} recorded runs
-            completed successfully;{' '}
-            {deliverySnapshot.failedWorkflowRuns.toLocaleString()} failed and{' '}
-            {deliverySnapshot.cancelledWorkflowRuns.toLocaleString()} were
-            cancelled. These are repository-wide historical outcomes, including
-            superseded runs, not a pass rate for current code, evidence of
-            merged quality, or a measure of product readiness.
+            Repository history on {deliverySnapshot.snapshotDate} shows{' '}
+            {deliverySnapshot.successfulWorkflowRuns.toLocaleString('en-US')} of{' '}
+            {deliverySnapshot.workflowRuns.toLocaleString('en-US')} recorded
+            runs succeeded, {deliverySnapshot.failedWorkflowRuns} failed and{' '}
+            {deliverySnapshot.cancelledWorkflowRuns} were cancelled. The
+            remaining {deliverySnapshot.otherRuns} had other statuses. This is
+            not a pass rate for current code. Product Actions are paused.
           </p>
         </article>
       </div>
 
       <p className="public-boundary-note">
-        Repository counts are intentionally dated rather than live telemetry.
-        GitHub REST repository, issue/PR search, development-commit pagination,
-        and Actions history were checked on November 4, 2026 (UTC). Commits
-        include all reachable development history, including older merged
-        ancestry, not just newly written code. Epic-branch PRs may not have
-        reached development. Cancelled workflow runs often represent superseded
-        work, not a failed code revision. No CI totals are a product-release
-        pass rate. This public site never queries the private repository or
-        exposes a GitHub token in a visitor's browser.
+        We checked GitHub repository totals, Alpha Delivery and Actions history
+        on December 28, 2026 between 03:42 and 03:55 UTC. Git counts each commit
+        reachable from development once, including older merged history dating
+        to October 1, 2024. We found 162 distinct author dates through December
+        28, 2026. This includes earlier versions and cannot measure days worked.
+        Epic PRs may not have reached development. Distinct Git author names
+        include aliases and automation. Merge subjects naming Codex branches
+        show a workflow convention. They cannot tell us how much code AI wrote.
+      </p>
+      <p className="public-boundary-note">
+        The December 28 editing change passed 3,649 API unit tests locally,
+        alongside 179 focused integration cases and 263 focused web tests. Other
+        runs overlap these checks, so we report no combined suite total. On
+        December 24 the organization meter showed 1,940 of 2,000 included
+        minutes consumed. We cannot assign that shared usage or a bill to this
+        repository alone.
       </p>
     </section>
   );
@@ -2098,19 +1938,19 @@ function HowWeBuild() {
   const workflowChecks = [
     [
       'Frontend CI',
-      'Automatic for PRs touching frontend paths: quick formatting, lint, TypeScript and unit/component checks on task or draft PRs. A ready epic-to-development checkpoint runs the fuller audited production build and test suite instead.',
+      'Paused. Locally we check formatting, lint, TypeScript, builds and affected components.',
     ],
     [
       'Backend CI',
-      'Automatic for PRs touching backend or shared renderer paths: quick pinned .NET unit tests for task/draft PRs. Ready epic-to-development checkpoints instead run the full restore/audit, formatting, build, API/integration and MongoDB checks.',
+      'Paused. Local .NET tests, API contracts and database exercises follow the risk of the change.',
     ],
     [
       'Repository tools CI',
-      'Automatic when scripts, root npm manifests or workflow support files change. Task/draft PRs run quick helper checks; ready epic checkpoints run the full repository-helper suite.',
+      'Paused. We test scripts locally, including the checks that read issue and project status.',
     ],
     [
       'Browser evidence',
-      'Chromium and historical visual evidence stay manual and epic-only, not automatic on PRs. This avoids the cost of running full browser coverage on each task while preserving targeted visual review.',
+      'Local browser checks exercise important journeys on narrow and wide screens. We keep fictional screenshots for visual review.',
     ],
     [
       'Public-story CI',
@@ -2133,6 +1973,7 @@ function HowWeBuild() {
       </PageIntro>
 
       <section className="section delivery-section">
+        <DeliveryChapter />
         <BuildActivity />
 
         <div className="workflow-grid">
@@ -2160,7 +2001,7 @@ function HowWeBuild() {
           <i aria-hidden="true">→</i>
           <span>Review / fixes / re-review</span>
           <i aria-hidden="true">→</i>
-          <span>Full CI at epic checkpoint</span>
+          <span>Verify both branches</span>
           <i aria-hidden="true">→</i>
           <span>Outcome evidence</span>
         </div>
@@ -2238,12 +2079,10 @@ function HowWeBuild() {
               final-head merge gates still require fresh verification.
             </li>
             <li>
-              Affected code PRs now run lightweight hosted checks automatically
-              on the exact PR revision, alongside local verification and
-              independent review. Ready epic-to-development checkpoints run
-              fuller affected suites instead. Missing, stale, skipped, or failed
-              required checks must not be treated as passing. Browser evidence
-              remains manual and proportionate to risk.
+              The December pause covers every product branch. We record checks
+              and omissions against the actual revision, inspect the complete
+              change independently and recheck both live branches. Branch
+              protections still apply.
             </li>
           </ul>
         </div>
@@ -2329,7 +2168,7 @@ function Architecture() {
     ],
     [
       'Visual Theme System',
-      'Accepted for Sprint 4: owns versioned visual theme, cast, scene-plan, renderer, continuity, and parent-review contracts. The controlled foundation does not require an external image provider and is not implemented yet.',
+      'A shared theme, recurring cast and structured scene details guide local drawings. The exact edition needs review before private publication.',
     ],
   ];
 
@@ -2347,31 +2186,22 @@ function Architecture() {
           rendering artifacts behind them.
         </p>
       </PageIntro>
-      <section
-        className="section delivery-section"
-        aria-label="Current synthetic architecture checkpoint"
-      >
-        <div className="reading-panel">
-          <p className="eyebrow">October 21 status · partial implementation</p>
-          <h2>The current checkpoint is narrow and incomplete.</h2>
-          <p>
-            The accepted target uses a saved fictional profile and an explicitly
-            accepted plan. Generation and checking supply a candidate; Story
-            Lifecycle owns application, revisions, and approval. Protected
-            readers reopen an immutable approved version. Reviewed epic slices
-            and a bounded fixed-story local persistence exercise exist, but the
-            normal complete parent journey remains unverified and not every epic
-            slice is in development.
-          </p>
-          <p>
-            Optional Child Map context and source cleanup stay outside this
-            checkpoint. Their exclusion must be enforced by both the server and
-            interface. The deterministic offline path is separate from the
-            default-off, Development-only fictional provider preview now on
-            development. That preview returns an unassessed, unsaved candidate
-            and cannot approve, publish, or authorize real-family transfer.
-          </p>
-        </div>
+      <section className="section">
+        <p className="eyebrow">December 28 · Two kinds of evidence</p>
+        <h2 id="architecture-now">A story can cross the boundary twice.</h2>
+        <p>
+          The app sends only the selected fictional detail and approved brief
+          for a bounded request. A candidate comes back to a private review.
+          Independent assessment can withhold it. Even a parent-approved version
+          needs its own reviewed artwork and a separate decision to put it on
+          the shelf.
+        </p>
+        <p>
+          The persistent AI studio and disposable offline examples use different
+          stores and permissions. A game has its own design checks, player and
+          safety review. A verdict about ten pages cannot cover every branch of
+          a game.
+        </p>
       </section>
 
       <section
@@ -2443,18 +2273,14 @@ function Architecture() {
           </article>
           <article>
             <p className="eyebrow">
-              Sprint 3 pattern · authoring workspace underway
+              Sprint 3 and beyond · integrated experiments
             </p>
             <h2>Story capabilities</h2>
             <p>
-              Story truth, context permission, and provider-facing generation
-              remain separate responsibilities. Protected Story Studio
-              navigation, direct page-text editing, cover editing, revision
-              history, and lower-level generation foundations now make more of
-              that split executable, while Context Selection and Generation
-              remain incomplete. Sprint 4 now adds an accepted Visual Theme
-              System boundary for coherent visuals, but that capability has not
-              started implementation.
+              The persistent studio connects a parent-selected detail to a
+              bounded AI request. The lifecycle preserves plans, revisions and
+              approvals. A local drawing system and restricted Reader consume
+              the reviewed version.
             </p>
           </article>
         </div>
@@ -2489,8 +2315,8 @@ function Architecture() {
             <small>Application-owned persistence boundaries</small>
           </div>
           <p>
-            Discovery, Story Generation, and the future Visual Theme System are
-            logical capability boundaries. Worker extraction, durable workflow
+            Discovery, Story Generation, and the Visual Theme System are logical
+            capability boundaries. Worker extraction, durable workflow
             technology, message broker, deployment platform, image-provider
             adapters, and production adapters remain evidence-led decisions
             rather than assumed infrastructure.
@@ -2574,6 +2400,10 @@ function Decisions() {
         </div>
 
         <h2>Decisions and supporting records</h2>
+        <p>
+          Each entry describes its own date. December updates supersede earlier
+          status and CI notes.
+        </p>
         <div className="entry-grid">
           {publicEntries.map((entry) => (
             <article className="entry-card" key={entry.title}>
@@ -2611,19 +2441,15 @@ function Roadmap() {
         title="Measure progress by demonstrated outcomes."
       >
         <p>
-          The roadmap remains outcome-gated. Sprint 2 has demonstrated its
-          accepted synthetic/local outcome, while qualified real-family release
-          review remains a later gate. Sprint 3 authoring work may proceed with
-          synthetic inputs while Sprint 1’s gate remains open; that exception
-          does not make Sprint 1, Sprint 3, or any release gate complete. Sprint
-          4's local visual proof, Sprint 5's later reader, and Sprint 5.5's
-          in-progress anonymous demo have separate outcome gates. Restricted
-          fictional-data staging and invite-only family Alpha are separately
-          capability-gated, not automatically released.
+          An adult can test a fictional story from draft to private reading. We
+          still need evidence for general use. Engineering progress, internal
+          Alpha readiness, family invitations and production release each
+          require their own decision.
         </p>
       </PageIntro>
 
       <section className="section roadmap-section">
+        <NextSteps />
         <div className="roadmap-dependency-section">
           <h2 id="delivery-dependencies">Delivery dependencies</h2>
           <div id="work-item-index" tabIndex={-1}>
@@ -2653,7 +2479,10 @@ function Roadmap() {
           <p>A Privacy Notice does not replace consent or safeguards.</p>
           <p>Parent Mode is not verified parental consent.</p>
           <p>Saving data does not authorize sharing it with an AI provider.</p>
-          <p>These safeguards are planned, not shipped.</p>
+          <p>
+            Real-family safeguards are planned, not shipped. We have tested
+            selected deletion and withdrawal paths with fiction.
+          </p>
           <p>Qualified privacy, security and child-safety review is due.</p>
           <p>Real-family Alpha use remains restricted.</p>
           <p>The private working Privacy Notice is not published.</p>
@@ -2669,11 +2498,11 @@ function Roadmap() {
           </p>
         </div>
 
-        <h2>Outcome gates by sprint</h2>
+        <h2 id="sprint-gates">Outcome gates by sprint</h2>
         <p>
-          Sprint 5.5 is a deliberate insert between the child library and
-          release work, not a renumbering of Sprint 6. The GitHub delivery
-          snapshot was independently refreshed on November 4, 2026.
+          GitHub milestones on December 28. Counts show closed issues out of all
+          issues assigned to each milestone. Some issues have no milestone.
+          Dates mark documented events, not inferred sprint starts.
         </p>
         <ol className="roadmap-list">
           {milestones.map((milestone, index) => (
@@ -2763,10 +2592,10 @@ function SprintOne() {
             </h2>
           </div>
           <p>
-            A temporary founder-approved sequencing exception permits Sprint 2
-            and Sprint 3 planning and implementation with synthetic inputs. The
-            unresolved Sprint 1 provider evidence must be revisited before
-            Sprint 4 begins.
+            A temporary founder-approved sequencing exception allowed later
+            fictional engineering. We still need invited and excluded test
+            accounts, a test inbox and evidence that the sign-in link completes
+            in the same browser.
           </p>
         </div>
 
@@ -2983,12 +2812,10 @@ function SprintThree() {
         title="Story Studio is growing around reversible work."
       >
         <p>
-          Sprint 3 became a lesson in how much code can accumulate before a
-          complete experience exists. Earlier editing and revision foundations
-          remain, but the October 14 reset authorizes a smaller intermediate
-          checkpoint: one fictional profile, Fun & Fantasy, a freshly accepted
-          plan, an offline cover and ten pages, exact-revision approval, and
-          protected reopen. It is not usable Alpha or proof the sprint is done.
+          The October 14 reset gave us one fictional profile, an offline Fun
+          &amp; Fantasy story and a way to reopen it. In December the founder
+          chose that same purpose explicitly and found a bug. We fixed the
+          choice and moved on to new stories.
         </p>
       </PageIntro>
 
@@ -2996,21 +2823,13 @@ function SprintThree() {
         <div className="outcome-banner">
           <div>
             <p className="eyebrow">Sprint 3 outcome status</p>
-            <h2>
-              Reduced synthetic checkpoint underway. Outcome gate still open.
-            </h2>
+            <h2>Local drafts demonstrated. Outcome gate still open.</h2>
           </div>
           <p>
-            Reviewed epic merges include Ready-plan input, offline candidate
-            generation/checking, initial application through Story Lifecycle,
-            and immutable approved-version reading. October 20 development
-            checkpoints introduced a separate fictional preview with curated
-            idea/feel choices. An October 21 local fixed-story exercise reached
-            persisted approval and reopen, but the accepted normal parent
-            journey is still not proved. Optional sources, free-form
-            instructions, alternative protagonists, editing, and rewrites are
-            outside the reduced checkpoint. Safety, isolation, recovery,
-            currentness, and approval checks remain required.
+            Four issues remain around safety policy, quality evaluation,
+            recovery and accessible use. The OpenRouter adapter has been
+            exercised with fictional details only. Broader source handling and
+            rewrites continue separately.
           </p>
         </div>
 
@@ -3024,100 +2843,14 @@ function SprintThree() {
           ))}
         </ol>
 
-        <div className="sprint-chapter-intro">
-          <p className="eyebrow">Foundation → product experience</p>
-          <h2>Earlier authoring work remains reusable.</h2>
-          <p>
-            The historical authoring slices below describe the broader product,
-            including capabilities unavailable in the reduced checkpoint. They
-            are not evidence that the current generation-to-approval journey is
-            complete.
-          </p>
-        </div>
-
-        <div
-          className="delivery-loop"
-          aria-label="Story Studio progress from protected entry to approval"
-        >
-          <span>Landed · Story Studio home</span>
-          <i aria-hidden="true">→</i>
-          <span>Landed · early saved setup</span>
-          <i aria-hidden="true">→</i>
-          <span>Epic branch · Story Plan review and recovery</span>
-          <i aria-hidden="true">→</i>
-          <span>Landed · exact-story workspace</span>
-          <i aria-hidden="true">→</i>
-          <span>Landed · direct page editing</span>
-          <i aria-hidden="true">→</i>
-          <span>Landed · cover editing</span>
-          <i aria-hidden="true">→</i>
-          <span>Landed · earlier versions</span>
-          <i aria-hidden="true">→</i>
-          <span>Underway · generation + assisted change</span>
-          <i aria-hidden="true">→</i>
-          <span>Later · integrated approval</span>
-        </div>
-
-        <div className="evidence-panel">
-          <div>
-            <p className="eyebrow">Concrete Story Studio work now in code</p>
-            <h2>
-              The parent authoring surface is becoming an integrated product.
-            </h2>
-          </div>
-          <ul>
-            <li>Protected Story Studio home and exact-story navigation.</li>
-            <li>Profile-based entry and canonical saved-child setup.</li>
-            <li>Protected purpose and saved feel/reading choices.</li>
-            <li>
-              First Story Plan review, explicit acceptance, and current-plan
-              recovery in the Story Creation epic branch.
-            </li>
-            <li>Direct text editing for a selected Draft page.</li>
-            <li>Protected deterministic cover editing inside the workspace.</li>
-            <li>
-              Earlier Versions preview and explicit restore in the workspace.
-            </li>
-            <li>
-              Protected Story reads, mutations, revision history, and
-              concurrency.
-            </li>
-            <li>
-              Provider-neutral blueprint, validation, and operation-state
-              foundations.
-            </li>
-            <li>
-              Controlled personalization, assisted-change, continuity, and final
-              review components with synthetic responsive/accessibility
-              evidence.
-            </li>
-            <li>
-              Current shipped Story routes have a recorded authorization
-              evidence matrix.
-            </li>
-          </ul>
-        </div>
-
+        <StudioTrial />
         <div className="reading-panel">
-          <h2>What is still ahead</h2>
-          <Definition term="Generation">
-            A default-off OpenRouter adapter can handle fixed synthetic tests,
-            but it cannot send family content. Full ten-page generation,
-            checking, bounded repairs, progress integration, and final approval
-            still need to work together. Model choice is founder-controlled, not
-            an in-app lab or permission for real-family data transfer.
-          </Definition>
-          <Definition term="Integrated assisted work">
-            Personalization, paragraph-change, continuity, and final-review
-            presentation pieces exist, but their remaining APIs, policy gates,
-            workspace integration, and acceptance/approval mutations are not
-            being presented as complete.
-          </Definition>
-          <Definition term="Public status">
-            Real Story Studio editing and revision behavior exists; an
-            end-to-end generated, assisted, approved Story Studio outcome is not
-            yet demonstrated.
-          </Definition>
+          <h2>From an approved page to a picture</h2>
+          <p>
+            Approving a version preserves it. Publishing for reading takes
+            another deliberate step.
+          </p>
+          <a href="#/sprint-four">Read Sprint 4 →</a>
         </div>
       </section>
     </ReadingPage>
@@ -3270,6 +3003,14 @@ function Design() {
 function Questions() {
   const questions = [
     [
+      'Can we judge a game before someone plays it?',
+      'A reachable ending tells us the rules work. We still need reliable assessment of every choice, message and consequence, including age suitability.',
+    ],
+    [
+      'How far will one illustration system stretch?',
+      'A bubble scene in a meadow is a very specific success. We need other settings and characters to follow the story with the same care.',
+    ],
+    [
       'What must qualified real-family release review still validate?',
       'Sprint 2 is closed at the accepted synthetic/local boundary. Qualified privacy, legal, security, and child-safety review must still validate or tighten the implemented data boundary against the actual release scope before any real-family Alpha collection or use.',
     ],
@@ -3279,7 +3020,7 @@ function Questions() {
     ],
     [
       'What happens to stories derived from Child Map information that is later deleted?',
-      'The source-versus-built-story distinction is accepted, while complete cleanup and provider-copy evidence remain unfinished. The reduced checkpoint excludes optional sources; it must prove that exclusion rather than treating generalized source cleanup as delivered or a blanket blocker.',
+      'Removing a detail from future use and preserving existing books are separate promises. Historical copies, restoration after deletion and provider retention still need evidence.',
     ],
     [
       'When should Story Generation become a separate worker or service?',
@@ -3409,7 +3150,7 @@ function Library() {
               Take the evolving project story with you.
             </h2>
             <p>
-              The refreshed 18-page PDF includes the November 4 sprint
+              The refreshed 18-page PDF includes the December 28 sprint
               checkpoint, verified GitHub counts and revised CI policy, while
               retaining the design-as-development lesson. The website remains
               the living, responsive narrative.
@@ -3456,6 +3197,7 @@ function Layout({
     '/sprint-two': SprintTwo,
     '/sprint-three': SprintThree,
     '/sprint-four': SprintFour,
+    '/sprint-seven': SprintSeven,
     '/sprint-five': SprintFive,
     '/sprint-five-point-five': SprintFivePointFive,
     '/design': Design,
@@ -3481,6 +3223,7 @@ function Layout({
     '/sprint-two': SprintTwo,
     '/sprint-three': SprintThree,
     '/sprint-four': SprintFour,
+    '/sprint-seven': SprintSeven,
     '/sprint-five': SprintFive,
     '/sprint-five-point-five': SprintFivePointFive,
     '/design': StoryDesign,

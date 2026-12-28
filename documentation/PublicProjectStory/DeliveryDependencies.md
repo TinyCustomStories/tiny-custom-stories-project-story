@@ -29,8 +29,8 @@ flowchart LR
   Publish --> IllustratedRead
 ```
 
-- **Signed-in story creation.** Reviewed fictional trials let a signed-in parent edit, save, and reopen a story draft. The full journey still needs to show that a parent can approve a specific version, deliberately publish it, and let the child read it.
-- **Illustration and visual review.** Fictional visual experiments can proceed alongside text work. The illustrated reading outcome depends on approved text and reviewed visuals coming together in the same book.
+- **Signed-in story creation.** Reviewed fictional trials let a signed-in parent edit, save, and reopen a story draft. A separate local AI studio demonstrated private publication, reading and withdrawal with fictional details. The full family sign-in and release journey remains open.
+- **Illustration and visual review.** Fictional visual experiments can proceed alongside text work. The December 28 local book joined reviewed text and art for one supported setting. Other settings and qualified review remain open.
 - **Public demo.** This work can proceed separately from the signed-in product path. A fictional example can already explain the idea. Fresh public generation still needs its own safety and release evidence.
 
 Real-family testing also requires the applicable privacy, safety, and operational reviews for the features it enables. See the [public Project Story roadmap](https://tinycustomstories.github.io/tiny-custom-stories-project-story/#/roadmap) for the wider set of outcome gates.
